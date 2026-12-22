@@ -23,10 +23,11 @@ window.EXP_CONFIG = {
   identReps: 1,
   axReps: 1,
   axCombos: "4",        // "4"＝短縮版 72試行 / "8"＝完全版
-  isi: 500,
+  isi: 1500,            // AX：2語の間の無音（ms）／ ช่วงเงียบระหว่าง 2 คำ
   iti: 700,
   timeout: 0,
   practice: 8,
+  replayMain: 0,        // 本番での聞き直しの回数：0＝なし、1＝1回まで（結果の replays 列に記録）／ ฟังซ้ำในข้อจริงได้กี่ครั้ง
   breakEvery: 36,
   noRepeat: true,
 
