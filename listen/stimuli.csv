@@ -1,0 +1,104 @@
+﻿item,talker,take,position,file,target_onset_ms,pair_id,place,aspiration,vowel,coda,tone,word,ipa,symbol,meaning,type,task,fallback_file,source_take
+M01,T1,1,単独,M01_isol_T1.wav,,P01,両唇,有声,aː,開音節,低声,บ่า,/bàː/,bàa,肩,target,both,,M01_isol_T1.wav
+M01,T1,2,単独,M01_isol_T1_r2.wav,,P01,両唇,有声,aː,開音節,低声,บ่า,/bàː/,bàa,肩,target,both,,M01_isol_T1_r2.wav
+M02,T1,1,単独,M02_isol_T1.wav,,P01,両唇,無気,aː,開音節,低声,ป่า,/pàː/,pàa,森,target,both,,M02_isol_T1.wav
+M02,T1,2,単独,M02_isol_T1_r2.wav,,P01,両唇,無気,aː,開音節,低声,ป่า,/pàː/,pàa,森,target,both,,M02_isol_T1_r2.wav
+M03,T1,1,単独,M03_isol_T1.wav,,P01,両唇,有気,aː,開音節,低声,ผ่า,/pʰàː/,phàa,割る,target,both,,M03_isol_T1.wav
+M03,T1,2,単独,M03_isol_T1_r2.wav,,P01,両唇,有気,aː,開音節,低声,ผ่า,/pʰàː/,phàa,割る,target,both,,M03_isol_T1_r2.wav
+M04,T1,1,単独,M04_isol_T1.wav,,P02,両唇,有声,aː,開音節,下声,บ้า,/bâː/,bâa,狂った,target,both,,M04_isol_T1.wav
+M04,T1,2,単独,M04_isol_T1_r2.wav,,P02,両唇,有声,aː,開音節,下声,บ้า,/bâː/,bâa,狂った,target,both,,M04_isol_T1_r2.wav
+M05,T1,1,単独,M05_isol_T1.wav,,P02,両唇,無気,aː,開音節,下声,ป้า,/pâː/,pâa,伯母,target,both,,M05_isol_T1.wav
+M05,T1,2,単独,M05_isol_T1_r2.wav,,P02,両唇,無気,aː,開音節,下声,ป้า,/pâː/,pâa,伯母,target,both,,M05_isol_T1_r2.wav
+M06,T1,1,単独,M06_isol_T1.wav,,P02,両唇,有気,aː,開音節,下声,ผ้า,/pʰâː/,phâa,布,target,both,,M06_isol_T1.wav
+M06,T1,2,単独,M06_isol_T1_r2.wav,,P02,両唇,有気,aː,開音節,下声,ผ้า,/pʰâː/,phâa,布,target,both,,M06_isol_T1_r2.wav
+M07,T1,1,単独,M07_isol_T1.wav,,P03,両唇,有声,aː,鼻音 /n/,平声,บาน,/baːn/,baan,咲く,target,both,,M07_isol_T1.wav
+M07,T1,2,単独,M07_isol_T1_r2.wav,,P03,両唇,有声,aː,鼻音 /n/,平声,บาน,/baːn/,baan,咲く,target,both,,M07_isol_T1_r2.wav
+M08,T1,1,単独,M08_isol_T1.wav,,P03,両唇,無気,aː,鼻音 /n/,平声,ปาน,/paːn/,paan,あざ,target,both,,M08_isol_T1.wav
+M08,T1,2,単独,M08_isol_T1_r2.wav,,P03,両唇,無気,aː,鼻音 /n/,平声,ปาน,/paːn/,paan,あざ,target,both,,M08_isol_T1_r2.wav
+M09,T1,1,単独,M09_isol_T1.wav,,P03,両唇,有気,aː,鼻音 /n/,平声,พาน,/pʰaːn/,phaan,脚付きの盆,target,both,,M09_isol_T1.wav
+M09,T1,2,単独,M09_isol_T1_r2.wav,,P03,両唇,有気,aː,鼻音 /n/,平声,พาน,/pʰaːn/,phaan,脚付きの盆,target,both,,M09_isol_T1_r2.wav
+M10,T1,1,単独,M10_isol_T1.wav,,P04,両唇,有声,i,閉鎖音 /t/,低声,บิด,/bìt/,bìt,ねじる,target,both,,M10_isol_T1.wav
+M10,T1,2,単独,M10_isol_T1_r2.wav,,P04,両唇,有声,i,閉鎖音 /t/,低声,บิด,/bìt/,bìt,ねじる,target,both,,M10_isol_T1_r2.wav
+M11,T1,1,単独,M11_isol_T1.wav,,P04,両唇,無気,i,閉鎖音 /t/,低声,ปิด,/pìt/,pìt,閉める,target,both,,M11_isol_T1.wav
+M11,T1,2,単独,M11_isol_T1_r2.wav,,P04,両唇,無気,i,閉鎖音 /t/,低声,ปิด,/pìt/,pìt,閉める,target,both,,M11_isol_T1_r2.wav
+M12,T1,1,単独,M12_isol_T1.wav,,P04,両唇,有気,i,閉鎖音 /t/,低声,ผิด,/pʰìt/,phìt,間違う,target,both,,M12_isol_T1.wav
+M12,T1,2,単独,M12_isol_T1_r2.wav,,P04,両唇,有気,i,閉鎖音 /t/,低声,ผิด,/pʰìt/,phìt,間違う,target,both,,M12_isol_T1_r2.wav
+M13,T1,1,単独,M13_isol_T1.wav,,P05,歯茎,有声,iː,開音節,平声,ดี,/diː/,dii,良い,target,both,,M13_isol_T1.wav
+M13,T1,2,単独,M13_isol_T1_r2.wav,,P05,歯茎,有声,iː,開音節,平声,ดี,/diː/,dii,良い,target,both,,M13_isol_T1_r2.wav
+M14,T1,1,単独,M14_isol_T1.wav,,P05,歯茎,無気,iː,開音節,平声,ตี,/tiː/,tii,叩く,target,both,,M14_isol_T1.wav
+M14,T1,2,単独,M14_isol_T1_r2.wav,,P05,歯茎,無気,iː,開音節,平声,ตี,/tiː/,tii,叩く,target,both,,M14_isol_T1_r2.wav
+M15,T1,1,単独,M15_isol_T1.wav,,P05,歯茎,有気,iː,開音節,平声,ที,/tʰiː/,thii,回・度,target,both,,M15_isol_T1.wav
+M15,T1,2,単独,M15_isol_T1_r2.wav,,P05,歯茎,有気,iː,開音節,平声,ที,/tʰiː/,thii,回・度,target,both,,M15_isol_T1_r2.wav
+M16,T1,1,単独,M16_isol_T1.wav,,P06,歯茎,有声,ɔː,鼻音 /ŋ/,平声,ดอง,/dɔːŋ/,dɔɔŋ,漬ける,target,both,,M16_isol_T1.wav
+M16,T1,2,単独,M16_isol_T1_r4.wav,,P06,歯茎,有声,ɔː,鼻音 /ŋ/,平声,ดอง,/dɔːŋ/,dɔɔŋ,漬ける,target,both,M16_isol_T1_r4.wav,M16_isol_T1_r4.wav
+M17,T1,1,単独,M17_isol_T1.wav,,P06,歯茎,無気,ɔː,鼻音 /ŋ/,平声,ตอง,/tɔːŋ/,tɔɔŋ,バナナの葉,target,both,,M17_isol_T1.wav
+M17,T1,2,単独,M17_isol_T1_r2.wav,,P06,歯茎,無気,ɔː,鼻音 /ŋ/,平声,ตอง,/tɔːŋ/,tɔɔŋ,バナナの葉,target,both,,M17_isol_T1_r2.wav
+M18,T1,1,単独,M18_isol_T1.wav,,P06,歯茎,有気,ɔː,鼻音 /ŋ/,平声,ทอง,/tʰɔːŋ/,thɔɔŋ,金,target,both,,M18_isol_T1.wav
+M18,T1,2,単独,M18_isol_T1_r2.wav,,P06,歯茎,有気,ɔː,鼻音 /ŋ/,平声,ทอง,/tʰɔːŋ/,thɔɔŋ,金,target,both,,M18_isol_T1_r2.wav
+M19,T1,1,単独,M19_isol_T1.wav,,P07,歯茎,有声,o,閉鎖音 /k/,低声,ดก,/dòk/,dòk,（実が）たくさんなる,target,both,,M19_isol_T1.wav
+M19,T1,2,単独,M19_isol_T1_r2.wav,,P07,歯茎,有声,o,閉鎖音 /k/,低声,ดก,/dòk/,dòk,（実が）たくさんなる,target,both,,M19_isol_T1_r2.wav
+M20,T1,1,単独,M20_isol_T1.wav,,P07,歯茎,無気,o,閉鎖音 /k/,低声,ตก,/tòk/,tòk,落ちる,target,both,,M20_isol_T1.wav
+M20,T1,2,単独,M20_isol_T1_r2.wav,,P07,歯茎,無気,o,閉鎖音 /k/,低声,ตก,/tòk/,tòk,落ちる,target,both,,M20_isol_T1_r2.wav
+M21,T1,1,単独,M21_isol_T1.wav,,P07,歯茎,有気,o,閉鎖音 /k/,低声,ถก,/tʰòk/,thòk,まくり上げる・議論する,target,both,,M21_isol_T1.wav
+M21,T1,2,単独,M21_isol_T1_r2.wav,,P07,歯茎,有気,o,閉鎖音 /k/,低声,ถก,/tʰòk/,thòk,まくり上げる・議論する,target,both,,M21_isol_T1_r2.wav
+M22,T1,1,単独,M22_isol_T1.wav,,P08,歯茎,有声,a,閉鎖音 /t/,低声,ดัด,/dàt/,dàt,曲げる・矯正する,target,both,,M22_isol_T1.wav
+M22,T1,2,単独,M22_isol_T1_r2.wav,,P08,歯茎,有声,a,閉鎖音 /t/,低声,ดัด,/dàt/,dàt,曲げる・矯正する,target,both,,M22_isol_T1_r2.wav
+M23,T1,1,単独,M23_isol_T1.wav,,P08,歯茎,無気,a,閉鎖音 /t/,低声,ตัด,/tàt/,tàt,切る,target,both,,M23_isol_T1.wav
+M23,T1,2,単独,M23_isol_T1_r2.wav,,P08,歯茎,無気,a,閉鎖音 /t/,低声,ตัด,/tàt/,tàt,切る,target,both,,M23_isol_T1_r2.wav
+M24,T1,1,単独,M24_isol_T1.wav,,P08,歯茎,有気,a,閉鎖音 /t/,低声,ถัด,/tʰàt/,thàt,次の,target,both,,M24_isol_T1.wav
+M24,T1,2,単独,M24_isol_T1_r2.wav,,P08,歯茎,有気,a,閉鎖音 /t/,低声,ถัด,/tʰàt/,thàt,次の,target,both,,M24_isol_T1_r2.wav
+M25,T1,1,単独,M25_isol_T1.wav,,P09,軟口蓋,無気,aː,開音節,平声,กา,/kaː/,kaa,カラス,target,both,,M25_isol_T1.wav
+M25,T1,2,単独,M25_isol_T1_r2.wav,,P09,軟口蓋,無気,aː,開音節,平声,กา,/kaː/,kaa,カラス,target,both,,M25_isol_T1_r2.wav
+M26,T1,1,単独,M26_isol_T1.wav,,P09,軟口蓋,有気,aː,開音節,平声,คา,/kʰaː/,khaa,引っかかる,target,both,,M26_isol_T1.wav
+M26,T1,2,単独,M26_isol_T1_r2.wav,,P09,軟口蓋,有気,aː,開音節,平声,คา,/kʰaː/,khaa,引っかかる,target,both,,M26_isol_T1_r2.wav
+M27,T1,1,単独,M27_isol_T1.wav,,P10,軟口蓋,無気,aː,鼻音 /ŋ/,平声,กาง,/kaːŋ/,kaaŋ,広げる,target,both,,M27_isol_T1.wav
+M27,T1,2,単独,M27_isol_T1_r2.wav,,P10,軟口蓋,無気,aː,鼻音 /ŋ/,平声,กาง,/kaːŋ/,kaaŋ,広げる,target,both,,M27_isol_T1_r2.wav
+M28,T1,1,単独,M28_isol_T1.wav,,P10,軟口蓋,有気,aː,鼻音 /ŋ/,平声,คาง,/kʰaːŋ/,khaaŋ,あご,target,both,,M28_isol_T1.wav
+M28,T1,2,単独,M28_isol_T1_r2.wav,,P10,軟口蓋,有気,aː,鼻音 /ŋ/,平声,คาง,/kʰaːŋ/,khaaŋ,あご,target,both,,M28_isol_T1_r2.wav
+M29,T1,1,単独,M29_isol_T1.wav,,P11,軟口蓋,無気,ɤː,半母音 /j/,平声,เกย,/kɤːj/,kəəy,乗り上げる,target,both,,M29_isol_T1.wav
+M29,T1,2,単独,M29_isol_T1_r2.wav,,P11,軟口蓋,無気,ɤː,半母音 /j/,平声,เกย,/kɤːj/,kəəy,乗り上げる,target,both,,M29_isol_T1_r2.wav
+M30,T1,1,単独,M30_isol_T1.wav,,P11,軟口蓋,有気,ɤː,半母音 /j/,平声,เคย,/kʰɤːj/,khəəy,〜したことがある,target,both,,M30_isol_T1.wav
+M30,T1,2,単独,M30_isol_T1_r2.wav,,P11,軟口蓋,有気,ɤː,半母音 /j/,平声,เคย,/kʰɤːj/,khəəy,〜したことがある,target,both,,M30_isol_T1_r2.wav
+M31,T1,1,単独,M31_isol_T1.wav,,P12,軟口蓋,無気,a,半母音 /j/,低声,ไก่,/kàj/,kày,鶏,target,both,,M31_isol_T1.wav
+M31,T1,2,単独,M31_isol_T1_r2.wav,,P12,軟口蓋,無気,a,半母音 /j/,低声,ไก่,/kàj/,kày,鶏,target,both,,M31_isol_T1_r2.wav
+M32,T1,1,単独,M32_isol_T1.wav,,P12,軟口蓋,有気,a,半母音 /j/,低声,ไข่,/kʰàj/,khày,卵,target,both,,M32_isol_T1.wav
+M32,T1,2,単独,M32_isol_T1_r2.wav,,P12,軟口蓋,有気,a,半母音 /j/,低声,ไข่,/kʰàj/,khày,卵,target,both,,M32_isol_T1_r2.wav
+M33,T1,1,単独,M33_isol_T1.wav,,P13,軟口蓋,無気,a,閉鎖音 /t/,低声,กัด,/kàt/,kàt,噛む,target,both,,M33_isol_T1.wav
+M33,T1,2,単独,M33_isol_T1_r2.wav,,P13,軟口蓋,無気,a,閉鎖音 /t/,低声,กัด,/kàt/,kàt,噛む,target,both,,M33_isol_T1_r2.wav
+M34,T1,1,単独,M34_isol_T1.wav,,P13,軟口蓋,有気,a,閉鎖音 /t/,低声,ขัด,/kʰàt/,khàt,こする・磨く,target,both,,M34_isol_T1.wav
+M34,T1,2,単独,M34_isol_T1_r2.wav,,P13,軟口蓋,有気,a,閉鎖音 /t/,低声,ขัด,/kʰàt/,khàt,こする・磨く,target,both,,M34_isol_T1_r2.wav
+M35,T1,1,単独,M35_isol_T1.wav,,P14,軟口蓋,無気,o,閉鎖音 /p/,低声,กบ,/kòp/,kòp,カエル,target,both,,M35_isol_T1.wav
+M35,T1,2,単独,M35_isol_T1_r2.wav,,P14,軟口蓋,無気,o,閉鎖音 /p/,低声,กบ,/kòp/,kòp,カエル,target,both,,M35_isol_T1_r2.wav
+M36,T1,1,単独,M36_isol_T1.wav,,P14,軟口蓋,有気,o,閉鎖音 /p/,低声,ขบ,/kʰòp/,khòp,噛み割る,target,both,,M36_isol_T1.wav
+M36,T1,2,単独,M36_isol_T1_r2.wav,,P14,軟口蓋,有気,o,閉鎖音 /p/,低声,ขบ,/kʰòp/,khòp,噛み割る,target,both,,M36_isol_T1_r2.wav
+F01,T1,1,単独,F01_isol_T1.wav,,FP1,,,,,,มา,/maː/,maa,来る,practice,ax,,F01_isol_T1.wav
+F01,T1,2,単独,F01_isol_T1_r2.wav,,FP1,,,,,,มา,/maː/,maa,来る,practice,ax,,F01_isol_T1_r2.wav
+F02,T1,1,単独,F02_isol_T1.wav,,FP1,,,,,,นา,/naː/,naa,田んぼ,practice,ax,,F02_isol_T1.wav
+F02,T1,2,単独,F02_isol_T1_r2.wav,,FP1,,,,,,นา,/naː/,naa,田んぼ,practice,ax,,F02_isol_T1_r2.wav
+F03,T1,1,単独,F03_isol_T1.wav,,FP2,,,,,,ลา,/laː/,laa,ロバ・別れる,practice,ax,,F03_isol_T1.wav
+F03,T1,2,単独,F03_isol_T1_r2.wav,,FP2,,,,,,ลา,/laː/,laa,ロバ・別れる,practice,ax,,F03_isol_T1_r2.wav
+F04,T1,1,単独,F04_isol_T1.wav,,FP2,,,,,,ยา,/jaː/,yaa,薬,practice,ax,,F04_isol_T1.wav
+F04,T1,2,単独,F04_isol_T1_r2.wav,,FP2,,,,,,ยา,/jaː/,yaa,薬,practice,ax,,F04_isol_T1_r2.wav
+F05,T1,1,単独,F05_isol_T1.wav,,FP3,,,,,,วัน,/wan/,wan,日,practice,ax,,F05_isol_T1.wav
+F05,T1,2,単独,F05_isol_T1_r2.wav,,FP3,,,,,,วัน,/wan/,wan,日,practice,ax,,F05_isol_T1_r2.wav
+F06,T1,1,単独,F06_isol_T1.wav,,FP3,,,,,,งาน,/ŋaːn/,ŋaan,仕事,practice,ax,,F06_isol_T1.wav
+F06,T1,2,単独,F06_isol_T1_r2.wav,,FP3,,,,,,งาน,/ŋaːn/,ŋaan,仕事,practice,ax,,F06_isol_T1_r2.wav
+F07,T1,1,単独,F07_isol_T1.wav,,FP4,,,,,,ฟัน,/fan/,fan,歯,practice,ax,,F07_isol_T1.wav
+F07,T1,2,単独,F07_isol_T1_r2.wav,,FP4,,,,,,ฟัน,/fan/,fan,歯,practice,ax,,F07_isol_T1_r2.wav
+F08,T1,1,単独,F08_isol_T1.wav,,FP4,,,,,,ไฟ,/faj/,fay,火,practice,ax,,F08_isol_T1.wav
+F08,T1,2,単独,F08_isol_T1_r2.wav,,FP4,,,,,,ไฟ,/faj/,fay,火,practice,ax,,F08_isol_T1_r2.wav
+X01,T1,1,単独,X01_isol_T1.wav,,XP01,両唇,無気,a,半母音 /j/,平声,ไป,/paj/,pay,ไป（行く）,practice,ident,,X01_isol_T1.wav
+X01,T1,2,単独,X01_isol_T1_r2.wav,,XP01,両唇,無気,a,半母音 /j/,平声,ไป,/paj/,pay,ไป（行く）,practice,ident,,X01_isol_T1_r2.wav
+X02,T1,1,単独,X02_isol_T1.wav,,XP02,軟口蓋,無気,i,鼻音 /n/,平声,กิน,/kin/,kin,食べる,practice,ident,,X02_isol_T1.wav
+X02,T1,2,単独,X02_isol_T1_r2.wav,,XP02,軟口蓋,無気,i,鼻音 /n/,平声,กิน,/kin/,kin,食べる,practice,ident,,X02_isol_T1_r2.wav
+X03,T1,1,単独,X03_isol_T1.wav,,XP03,歯茎,無気,aː,開音節,平声,ตา,/taː/,taa,目,practice,ident,,X03_isol_T1.wav
+X03,T1,2,単独,X03_isol_T1_r2.wav,,XP03,歯茎,無気,aː,開音節,平声,ตา,/taː/,taa,目,practice,ident,,X03_isol_T1_r2.wav
+X04,T1,1,単独,X04_isol_T1.wav,,XP04,両唇,有気,ɔː,開音節,平声,พอ,/pʰɔː/,phɔɔ,十分,practice,ident,,X04_isol_T1.wav
+X04,T1,2,単独,X04_isol_T1_r2.wav,,XP04,両唇,有気,ɔː,開音節,平声,พอ,/pʰɔː/,phɔɔ,十分,practice,ident,,X04_isol_T1_r2.wav
+X05,T1,1,単独,X05_isol_T1.wav,,XP05,歯茎,有気,aː,鼻音 /ŋ/,平声,ทาง,/tʰaːŋ/,thaaŋ,道,practice,ident,,X05_isol_T1.wav
+X05,T1,2,単独,X05_isol_T1_r2.wav,,XP05,歯茎,有気,aː,鼻音 /ŋ/,平声,ทาง,/tʰaːŋ/,thaaŋ,道,practice,ident,,X05_isol_T1_r2.wav
+X06,T1,1,単独,X06_isol_T1.wav,,XP06,軟口蓋,有気,o,鼻音 /n/,平声,คน,/kʰon/,khon,人,practice,ident,,X06_isol_T1.wav
+X06,T1,2,単独,X06_isol_T1_r2.wav,,XP06,軟口蓋,有気,o,鼻音 /n/,平声,คน,/kʰon/,khon,人,practice,ident,,X06_isol_T1_r2.wav
+X07,T1,1,単独,X07_isol_T1.wav,,XP07,両唇,有声,i,鼻音 /n/,平声,บิน,/bin/,bin,飛ぶ,practice,ident,,X07_isol_T1.wav
+X07,T1,2,単独,X07_isol_T1_r2.wav,,XP07,両唇,有声,i,鼻音 /n/,平声,บิน,/bin/,bin,飛ぶ,practice,ident,,X07_isol_T1_r2.wav
+X08,T1,2,単独,X08_isol_T1_r2.wav,,XP08,歯茎,有声,uː,開音節,平声,ดู,/duː/,duu,見る,practice,ident,,X08_isol_T1_r2.wav

@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fafaf8">
+<title>タイ語の音の聞き取り実験 / การทดลองฟังเสียงภาษาไทย</title>
+<style>
+  :root { --bg:#fafaf8; --fg:#222326; --muted:#7a7c80; --card:#fff; --line:#e6e5e1; --accent:#3f7f7a; --soft:#eef4f3; --ng:#b4473b; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); }
+  body { font-family: -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Thonburi", "Noto Sans Thai", "Noto Sans JP", sans-serif;
+    font-size: 16px; line-height: 1.6; touch-action: manipulation; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 16px 48px; }
+  h1 { font-size: 21px; font-weight: 600; margin: 8px 0 4px; padding-bottom: 10px; border-bottom: 2px solid var(--accent); }
+  h2 { font-size: 15px; font-weight: 600; color: var(--accent); margin: 24px 0 6px; }
+  p { margin: 8px 0; }
+  .note { color: var(--muted); font-size: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 14px 0; }
+  .lang { display: flex; justify-content: flex-end; gap: 6px; }
+  .lang button { min-height: 34px; padding: 4px 12px; font-size: 14px; }
+  label.f { display: block; font-size: 14px; color: var(--muted); margin: 14px 0 4px; }
+  input[type=text], input[type=number], select { width: 100%; font-size: 16px; padding: 10px 12px; min-height: 46px;
+    border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--fg); -webkit-appearance: none; appearance: none; }
+  select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 32px; }
+  input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--soft); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; font-size: 15px; }
+  .check input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--accent); flex: none; }
+  button { font: inherit; font-size: 17px; min-height: 52px; padding: 10px 20px; border-radius: 12px; border: 1px solid var(--accent);
+    background: var(--accent); color: #fff; cursor: pointer; font-weight: 500; }
+  button.secondary { background: #fff; color: var(--accent); border-color: #cfdedc; }
+  button:disabled { opacity: .4; cursor: default; }
+  button.wide { width: 100%; margin-top: 18px; }
+  .status { font-size: 14px; padding: 10px 12px; border-radius: 10px; background: var(--soft); margin-top: 12px; white-space: pre-wrap; }
+  .status.err { background: #fbefee; color: var(--ng); }
+  .bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin-top: 10px; }
+  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+
+  /* experiment screen */
+  #exp { position: fixed; inset: 0; background: var(--bg); display: none; flex-direction: column; }
+  #exp .top { display: flex; align-items: center; gap: 10px; padding: max(10px, env(safe-area-inset-top)) 14px 6px; }
+  #exp .top .bar { flex: 1; margin: 0; }
+  #exp .top .ptxt { font-size: 12px; color: var(--muted); min-width: 72px; text-align: right; }
+  #exp .abort { min-height: 32px; font-size: 13px; padding: 2px 10px; background: transparent; color: var(--muted); border-color: var(--line); }
+  #stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    padding: 12px 14px max(24px, env(safe-area-inset-bottom)); overflow-y: auto; }
+  .msg { font-size: 17px; line-height: 1.75; max-width: 600px; white-space: pre-wrap; text-align: left; }
+  .msg.c { text-align: center; }
+  .fix { font-size: 48px; color: #b9bcc0; height: 72px; line-height: 72px; }
+  .choices { display: flex; gap: 12px; margin-top: 18px; justify-content: center; width: 100%; max-width: 720px; }
+  .choice { flex: 1 1 0; min-width: 0; max-width: 240px; min-height: 132px; padding: 10px 4px; border-radius: 16px; background: #fff; color: var(--fg);
+    border: 1.5px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 400;
+    user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+  .choice.ax { font-size: 24px; min-height: 120px; }
+  .choice .cat { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+  .choice .sym { font-size: 24px; font-family: "Times New Roman", serif; }
+  .choice .th { font-size: 30px; font-family: "TH Sarabun New", "Sukhumvit Set", "Thonburi", "Noto Sans Thai", sans-serif; line-height: 1.15; }
+  .choice .key { font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .touch .choice .key { display: none; }
+  .choice:disabled { opacity: 1; }
+  .choice.active { border-color: var(--accent); }
+  .choice.chosen { background: var(--soft); border-color: var(--accent); }
+  .fb { font-size: 20px; min-height: 30px; margin-top: 14px; font-weight: 600; }
+  .fb.ok { color: var(--accent); } .fb.ng { color: var(--ng); }
+  .hp { display: flex; gap: 12px; margin-top: 18px; width: 100%; max-width: 420px; }
+  .hp button { flex: 1; min-height: 80px; font-size: 26px; background: #fff; color: var(--fg); border-color: var(--line); }
+  .hp button.active { border-color: var(--accent); }
+  .bigid { font-size: 28px; font-weight: 600; letter-spacing: .05em; color: var(--accent); }
+  @media (max-width: 380px) { .choice .th { font-size: 26px; } .choice .sym { font-size: 20px; } .choice { min-height: 116px; } .msg { font-size: 16px; } }
+  @media (min-width: 700px) { .choices { gap: 24px; } .choice { min-height: 150px; } }
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<div class="wrap" id="setup"></div>
+<div id="exp">
+  <div class="top"><div class="bar"><div id="pbar"></div></div><span class="ptxt" id="ptxt"></span><button class="abort" id="abortBtn"></button></div>
+  <div id="stage"></div>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   聞き取り実験・オンライン版（スマートフォン対応）
+   - 刺激・試行の組み方・カウンターバランス・練習・結果の列はオフライン版（知覚実験プログラム/知覚実験.html）と同じ
+   - 参加者が自分で登録 → 音声を読み込み → 音量確認 →（ヘッドホン確認）→ 識別・AX弁別
+   - 結果は Google Apps Script（config.js の endpoint）に数試行ごとに送信。ブラウザ内にも保存し、送れなかった分は次に開いたとき再送
+   ============================================================ */
+const CFG = Object.assign({ endpoint: "", audioBase: "audio/", stimuliCsv: "stimuli.csv", consentUrl: "", contact: "",
+  order: "auto", keys: "auto", identTalkers: "both", identReps: 1, axReps: 1, axCombos: "4", isi: 500, iti: 700, timeout: 0,
+  practice: 8, breakEvery: 36, noRepeat: true, autoPrep: false, headphoneCheck: true, sendEvery: 12 }, window.EXP_CONFIG || {});
+const QS = new URLSearchParams(location.search);
+const DEMO = QS.get("demo") === "1";
+const STORE = "listening_online_v1:";
+const TOUCH = matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
+if (TOUCH) document.documentElement.classList.add("touch");
+
+const S = { stimuli: [], buffers: {}, demo: DEMO, ctx: null, results: [], sent: 0, participant: {}, settings: {},
+  sessionStart: "", sessionId: "", lang: "ja", hpScore: "", loadP: null, loadErr: [], onsets: {} };
+
+/* ---------- small helpers ---------- */
+const $ = (id) => document.getElementById(id);
+const nfc = (s) => String(s || "").normalize("NFC").trim();
+const baseName = (p) => nfc(p).split("/").pop().toLowerCase();
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function nowStamp() { const d = new Date(); const p = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; }
+function fileStamp() { return nowStamp().replace(/[-: ]/g, "").replace(/^(\d{8})(\d{4}).*/, "$1_$2"); }
+function esc(x) { return (x ?? "").toString().replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+
+/* ---------- texts (日本語 / ไทย) ---------- */
+const TX = {
+  ja: {
+    title: "タイ語の音の聞き取りと発音に関する研究",
+    sub: "聞き取り実験（オンライン版）",
+    intro: `タイ語の単語を聞いて、画面のボタンで答える実験です。所要時間は<b>約15〜20分</b>です。
+<ul class="tight"><li><b>静かな場所</b>で、<b>ヘッドホンかイヤホン</b>をつけて行ってください（スマートフォンのスピーカーは使わないでください）。</li>
+<li>スマートフォン・タブレット・パソコンのどれでもできます。途中で画面を閉じないでください。</li>
+<li>iPhone は<b>消音モード（マナーモード）を解除</b>してください。音が出ないことがあります。</li>
+<li>参加は自由で、いつでもやめられます。名前は記録しません。</li></ul>`,
+    consentLink: "研究説明書を読む",
+    consent: "研究説明書を読み、研究の内容を理解したうえで、参加に同意します。",
+    next: "次へ", start: "はじめる", cont: "続ける",
+    regTitle: "参加者情報", regNote: "研究の分析に使います。名前やメールアドレスは入力しないでください。",
+    pid: "参加者ID（研究者から伝えられた場合のみ。空欄でよい）", pidPh: "例：L03",
+    group: "あなたについて", groups: ["日本語母語のタイ語学習者", "タイ語母語話者（統制群）", "日本語母語のタイ語未学習者（統制群）", "その他"],
+    level: "タイ語のレベル", levels: ["初級", "初中級", "中級", "中上級", "上級", "未学習", "母語話者"],
+    months: "タイ語の学習期間（月）", stay: "タイでの滞在期間（月）", age: "年齢", gender: "性別",
+    genders: [["", "回答しない"], ["女性", "女性"], ["男性", "男性"], ["その他", "その他"]],
+    l1: "母語", region: "出身地（都道府県など）", other: "ほかに話せる外国語", hearing: "聞こえに問題がありますか",
+    hearings: [["なし", "なし"], ["あり", "あり"], ["", "回答しない"]],
+    device: "使っている機器", devices: [["スマートフォン", "スマートフォン"], ["タブレット", "タブレット"], ["パソコン", "パソコン"]],
+    output: "音を聞く方法", outputs: [["有線ヘッドホン・イヤホン", "有線のヘッドホン・イヤホン"], ["ワイヤレス（Bluetooth）", "ワイヤレス（Bluetooth）のヘッドホン・イヤホン"], ["スピーカー", "スピーカー（おすすめしません）"]],
+    choose: "（選んでください）", required: "＊は必須です。", req: "＊",
+    needReq: "＊の項目を選んでください。",
+    loading: "音声を読み込んでいます…", loadFail: "音声を読み込めませんでした。通信のよい場所でページを開き直してください。",
+    registering: "登録しています…",
+    volTitle: "【音量の確認】",
+    vol: `ヘッドホン（イヤホン）をつけてください。
+下のボタンで、練習用の単語が流れます。
+はっきり聞こえて、うるさすぎない音量に調節してください。
+実験中は音量を変えないでください。`,
+    volPlay: "♪ 音を聞く", volNoSound: "音が出ない場合：iPhone の消音モードを解除し、音量ボタンで音量を上げてください。",
+    hpTitle: "【ヘッドホンの確認】",
+    hp: `音が3つ続けて流れます。
+3つのうち、<b>いちばん小さい（静かな）音</b>はどれですか。
+1・2・3 のボタンで答えてください（全部で6回）。`,
+    hpQ: "いちばん小さかったのは？", hpDone: "確認は終わりです。",
+    practiceFirst: "まず練習をします（正解・不正解が表示されます）。",
+    practiceEnd: "練習は終わりです。\nここから本番です（正解・不正解は表示されません）。",
+    taskEnd: "この課題は終わりです。少し休んでから、次の課題に進んでください。",
+    rest: (i, n) => `ひと休み（${i} / ${n} 回が終わりました）\n準備ができたら、続けてください。`,
+    identI: (k) => `【聞き取り課題１：単語を選ぶ】
+タイ語の単語が1つずつ流れます。
+最初の子音に注目して、聞こえた単語をボタンから選んでください。
+
+選択肢は2つまたは3つです。
+・有声音（b, d）
+・無気音（息の少ない p, t, k）
+・有気音（息の強い ph, th, kh）
+${k}
+できるだけ正確に、そしてできるだけ速く答えてください。`,
+    axI: (k) => `【聞き取り課題２：同じか違うか】
+音声が2つ続けて流れます。
+2つの単語が「同じ」か「違う」かを答えてください。
+2つの音声は、同じ人が別々に発音したものです。同じ単語でも、音は完全には一致しません。
+細かな違いではなく、単語（最初の子音）が同じかどうかに注目してください。
+${k}
+2つめの音声が流れ始めたら答えられます。
+できるだけ正確に、そしてできるだけ速く答えてください。`,
+    keysIdent: (A) => TOUCH ? "" : `\nキーボードでも答えられます：D＝有声音、${A ? "F＝無気音、J＝有気音" : "F＝有気音、J＝無気音"}\n`,
+    keysAx: (A) => TOUCH ? "" : `\nキーボードでも答えられます：${A ? "F＝同じ、J＝違う" : "F＝違う、J＝同じ"}\n`,
+    same: "同じ", diff: "違う", cat: { "有声": "有声音", "無気": "無気音", "有気": "有気音" },
+    catEx: { "有声": "b　d", "無気": "p　t　k", "有気": "ph　th　kh" },
+    ok: "正解", ng: (a) => `不正解（正解：${a}）`, timeout: "時間切れ",
+    progIdent: "課題１", progAx: "課題２", practice: "練習",
+    abort: "やめる", abortQ: "実験をやめますか？ここまでの結果は送信されます。",
+    endTitle: "実験はこれで終わりです。ご協力ありがとうございました。",
+    aborted: "実験を中断しました。ご協力ありがとうございました。",
+    yourId: "あなたの参加者ID", idNote: "参加を取りやめたいときは、このIDを研究者に伝えてください。",
+    sending: "結果を送信しています…", sentOk: "✓ 結果を送信しました。この画面は閉じてかまいません。",
+    sentNg: "結果を送信できませんでした。通信のよい場所で「もう一度送る」を押してください。\nそれでも送れない場合は「CSVを保存」を押し、そのファイルを研究者に送ってください。",
+    noEndpoint: "（テストモード：送信先が設定されていないため、結果は送信されません）",
+    retry: "もう一度送る", csv: "CSVを保存", demo: "デモモード（合成音）：結果には demo=1 と記録されます。",
+    recovered: (n) => `前回送れなかった結果（${n} 件）を送信しました。`,
+    contact: "問い合わせ先：",
+  },
+  th: {
+    title: "การวิจัยเกี่ยวกับการฟังและการออกเสียงภาษาไทย",
+    sub: "การทดลองการฟัง (เวอร์ชันออนไลน์)",
+    intro: `การทดลองนี้ให้ฟังคำภาษาไทย แล้วตอบโดยกดปุ่มบนหน้าจอ ใช้เวลาประมาณ <b>15–20 นาที</b>
+<ul class="tight"><li>กรุณาทำใน<b>ที่เงียบ</b> และ<b>ใส่หูฟัง</b> (ไม่ใช้ลำโพงโทรศัพท์)</li>
+<li>ทำได้ทั้งในโทรศัพท์ แท็บเล็ต หรือคอมพิวเตอร์ ระหว่างทำกรุณาอย่าปิดหน้านี้</li>
+<li>ถ้าใช้ iPhone กรุณา<b>ปิดโหมดเงียบ</b> ไม่อย่างนั้นอาจไม่มีเสียง</li>
+<li>การเข้าร่วมเป็นไปโดยสมัครใจ หยุดได้ทุกเมื่อ และจะไม่มีการบันทึกชื่อ</li></ul>`,
+    consentLink: "อ่านเอกสารชี้แจงการวิจัย",
+    consent: "ข้าพเจ้าได้อ่านเอกสารชี้แจงการวิจัย เข้าใจเนื้อหา และยินยอมเข้าร่วมการวิจัย",
+    next: "ถัดไป", start: "เริ่ม", cont: "ทำต่อ",
+    regTitle: "ข้อมูลผู้เข้าร่วม", regNote: "ใช้สำหรับการวิเคราะห์ในงานวิจัย กรุณาอย่ากรอกชื่อหรืออีเมล",
+    pid: "รหัสผู้เข้าร่วม (เฉพาะกรณีที่ผู้วิจัยแจ้งให้ เว้นว่างได้)", pidPh: "เช่น L03",
+    group: "เกี่ยวกับคุณ", groups: ["ผู้เรียนภาษาไทยที่มีภาษาญี่ปุ่นเป็นภาษาแม่", "เจ้าของภาษาไทย", "คนญี่ปุ่นที่ไม่เคยเรียนภาษาไทย", "อื่น ๆ"],
+    level: "ระดับภาษาไทย", levels: ["ต้น", "ต้น–กลาง", "กลาง", "กลาง–สูง", "สูง", "ไม่เคยเรียน", "เจ้าของภาษา"],
+    months: "ระยะเวลาที่เรียนภาษาไทย (เดือน)", stay: "ระยะเวลาที่อยู่ในประเทศไทย (เดือน)", age: "อายุ", gender: "เพศ",
+    genders: [["", "ไม่ระบุ"], ["女性", "หญิง"], ["男性", "ชาย"], ["その他", "อื่น ๆ"]],
+    l1: "ภาษาแม่", region: "บ้านเกิด (จังหวัด)", other: "ภาษาต่างประเทศอื่นที่พูดได้", hearing: "มีปัญหาเรื่องการได้ยินหรือไม่",
+    hearings: [["なし", "ไม่มี"], ["あり", "มี"], ["", "ไม่ระบุ"]],
+    device: "อุปกรณ์ที่ใช้", devices: [["スマートフォン", "โทรศัพท์มือถือ"], ["タブレット", "แท็บเล็ต"], ["パソコン", "คอมพิวเตอร์"]],
+    output: "ฟังเสียงด้วย", outputs: [["有線ヘッドホン・イヤホン", "หูฟังแบบมีสาย"], ["ワイヤレス（Bluetooth）", "หูฟังไร้สาย (Bluetooth)"], ["スピーカー", "ลำโพง (ไม่แนะนำ)"]],
+    choose: "(กรุณาเลือก)", required: "ช่องที่มี ＊ ต้องกรอก", req: "＊",
+    needReq: "กรุณาเลือกช่องที่มี ＊",
+    loading: "กำลังโหลดไฟล์เสียง…", loadFail: "โหลดไฟล์เสียงไม่สำเร็จ กรุณาเปิดหน้านี้ใหม่ในที่ที่อินเทอร์เน็ตดี",
+    registering: "กำลังลงทะเบียน…",
+    volTitle: "【ตรวจระดับเสียง】",
+    vol: `กรุณาใส่หูฟัง
+กดปุ่มด้านล่างเพื่อฟังคำตัวอย่าง
+ปรับเสียงให้ได้ยินชัดเจนแต่ไม่ดังเกินไป
+ระหว่างการทดลองกรุณาอย่าเปลี่ยนระดับเสียง`,
+    volPlay: "♪ ฟังเสียง", volNoSound: "ถ้าไม่มีเสียง: ปิดโหมดเงียบของ iPhone แล้วกดปุ่มเพิ่มเสียง",
+    hpTitle: "【ตรวจหูฟัง】",
+    hp: `จะมีเสียงดังต่อกัน 3 ครั้ง
+เสียงไหน<b>เบาที่สุด</b>?
+ตอบด้วยปุ่ม 1・2・3 (ทั้งหมด 6 ครั้ง)`,
+    hpQ: "เสียงไหนเบาที่สุด?", hpDone: "ตรวจเสร็จแล้ว",
+    practiceFirst: "เริ่มจากการฝึกก่อน (จะแสดงว่าตอบถูกหรือผิด)",
+    practiceEnd: "จบการฝึกแล้ว\nต่อไปเป็นการทดลองจริง (จะไม่แสดงว่าถูกหรือผิด)",
+    taskEnd: "จบส่วนนี้แล้ว พักสักครู่แล้วค่อยทำส่วนต่อไป",
+    rest: (i, n) => `พักสักครู่ (ทำไปแล้ว ${i} / ${n} ข้อ)\nพร้อมแล้วกดทำต่อ`,
+    identI: (k) => `【ส่วนที่ 1: เลือกคำที่ได้ยิน】
+จะได้ยินคำภาษาไทยทีละคำ
+ให้ฟังพยัญชนะต้น แล้วเลือกคำที่ได้ยินจากปุ่ม
+
+มีตัวเลือก 2 หรือ 3 ตัว
+・เสียงก้อง (b, d)
+・เสียงไม่มีลม (p, t, k)
+・เสียงมีลม (ph, th, kh)
+${k}
+กรุณาตอบให้ถูกต้องและเร็วที่สุดเท่าที่ทำได้`,
+    axI: (k) => `【ส่วนที่ 2: เหมือนหรือต่าง】
+จะได้ยินเสียง 2 เสียงต่อกัน
+ให้ตอบว่าคำทั้งสอง "เหมือน" หรือ "ต่าง" กัน
+ทั้งสองเสียงเป็นเสียงของคนเดียวกันที่พูดคนละครั้ง ถึงเป็นคำเดียวกันเสียงก็ไม่เหมือนกันทุกอย่าง
+ไม่ต้องสนใจความต่างเล็กน้อย ให้ฟังว่าเป็นคำเดียวกันหรือไม่ (พยัญชนะต้น)
+${k}
+ตอบได้เมื่อเสียงที่สองเริ่มดัง
+กรุณาตอบให้ถูกต้องและเร็วที่สุดเท่าที่ทำได้`,
+    keysIdent: (A) => TOUCH ? "" : `\nตอบด้วยคีย์บอร์ดก็ได้: D = ก้อง, ${A ? "F = ไม่มีลม, J = มีลม" : "F = มีลม, J = ไม่มีลม"}\n`,
+    keysAx: (A) => TOUCH ? "" : `\nตอบด้วยคีย์บอร์ดก็ได้: ${A ? "F = เหมือน, J = ต่าง" : "F = ต่าง, J = เหมือน"}\n`,
+    same: "เหมือน", diff: "ต่าง", cat: { "有声": "ก้อง", "無気": "ไม่มีลม", "有気": "มีลม" },
+    catEx: { "有声": "b　d", "無気": "p　t　k", "有気": "ph　th　kh" },
+    ok: "ถูก", ng: (a) => `ผิด (คำตอบที่ถูก: ${a})`, timeout: "หมดเวลา",
+    progIdent: "ส่วนที่ 1", progAx: "ส่วนที่ 2", practice: "ฝึก",
+    abort: "หยุด", abortQ: "ต้องการหยุดการทดลองหรือไม่? ผลที่ทำไปแล้วจะถูกส่ง",
+    endTitle: "จบการทดลองแล้ว ขอบคุณมากที่ให้ความร่วมมือ",
+    aborted: "หยุดการทดลองแล้ว ขอบคุณที่ให้ความร่วมมือ",
+    yourId: "รหัสผู้เข้าร่วมของคุณ", idNote: "ถ้าต้องการถอนตัวจากการวิจัย กรุณาแจ้งรหัสนี้แก่ผู้วิจัย",
+    sending: "กำลังส่งผล…", sentOk: "✓ ส่งผลเรียบร้อยแล้ว ปิดหน้านี้ได้เลย",
+    sentNg: "ส่งผลไม่สำเร็จ กรุณากด \"ส่งอีกครั้ง\" ในที่ที่อินเทอร์เน็ตดี\nถ้ายังส่งไม่ได้ ให้กด \"บันทึก CSV\" แล้วส่งไฟล์นั้นให้ผู้วิจัย",
+    noEndpoint: "(โหมดทดสอบ: ยังไม่ได้ตั้งค่าที่ส่งผล ผลจะไม่ถูกส่ง)",
+    retry: "ส่งอีกครั้ง", csv: "บันทึก CSV", demo: "โหมดเดโม (เสียงสังเคราะห์): ผลจะบันทึกว่า demo=1",
+    recovered: (n) => `ส่งผลที่ค้างจากครั้งก่อน (${n} แถว) แล้ว`,
+    contact: "ติดต่อผู้วิจัย: ",
+  },
+};
+const T = (k) => TX[S.lang][k];
+
+/* ---------- CSV ---------- */
+function parseCSV(text) {
+  text = text.replace(/^\uFEFF/, "");
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i+1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i+1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += c;
+  }
+  if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+  const clean = rows.filter(r => r.some(c => c.trim() !== "") && !String(r[0]).trim().startsWith("#"));
+  if (!clean.length) return [];
+  const head = clean[0].map(h => h.trim().toLowerCase());
+  return clean.slice(1).map(r => { const o = {}; head.forEach((h, i) => o[h] = (r[i] ?? "").trim()); return o; });
+}
+function toCSV(rows, cols) {
+  const e = v => { v = v == null ? "" : String(v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  return "\uFEFF" + [cols.join(","), ...rows.map(r => cols.map(c => e(r[c])).join(","))].join("\r\n") + "\r\n";
+}
+function download(text, name) {
+  const blob = new Blob([text], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+}
+
+/* ---------- stimulus normalisation (offline version と同じ) ---------- */
+function normAsp(v) {
+  v = nfc(v).toLowerCase();
+  if (["有声", "有声音", "voiced", "vd", "2"].includes(v)) return "有声";
+  if (["有気", "有気音", "asp", "aspirated", "a", "1", "+", "yes"].includes(v)) return "有気";
+  if (["無気", "無気音", "unasp", "unaspirated", "u", "0", "-", "no"].includes(v)) return "無気";
+  return "";
+}
+function normType(v) {
+  v = nfc(v).toLowerCase();
+  if (["practice", "練習", "p"].includes(v)) return "practice";
+  if (["exclude", "除外", "x", "skip"].includes(v)) return "exclude";
+  return "target";
+}
+function prepareStimuli(rows) {
+  const out = [];
+  rows.forEach((r, i) => {
+    const item = r.item || r.id || `S${i+1}`, talker = r.talker || "", take = r.take || "";
+    const s = { item, talker, take, voice: talker + (take ? "#" + take : ""), id: [item, talker, take].filter(Boolean).join("_"), file: r.file || "", pair_id: r.pair_id || "",
+      position: r.position || "", place: r.place || "", aspiration: normAsp(r.aspiration), vowel: r.vowel || "",
+      coda: r.coda || "", tone: r.tone || "", meaning: r.meaning || "", word: r.word || "", ipa: r.ipa || "", symbol: r.symbol || "",
+      target_onset_ms: r.target_onset_ms === undefined || r.target_onset_ms === "" ? null : Number(r.target_onset_ms),
+      type: normType(r.type), task: (r.task || "both").toLowerCase() };
+    if (s.type !== "exclude") out.push(s);
+  });
+  return out;
+}
+
+/* ---------- audio ---------- */
+function getCtx() {
+  if (!S.ctx) {
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}   // iOS 17+: play even in silent mode
+    S.ctx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  return S.ctx;
+}
+async function unlockAudio() {
+  const ctx = getCtx();
+  try { await ctx.resume(); } catch (e) {}
+  try { const b = ctx.createBuffer(1, 1, ctx.sampleRate), s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.start(); } catch (e) {}
+}
+function decode(ctx, arrayBuf) {
+  return new Promise((res, rej) => { const p = ctx.decodeAudioData(arrayBuf, res, rej); if (p && p.then) p.then(res, rej); });
+}
+// Synthetic stimuli for ?demo=1 (same as the offline demo mode)
+function synthBuffer(stim) {
+  const ctx = getCtx(), sr = ctx.sampleRate;
+  const isTarget = !!stim.aspiration, asp = stim.aspiration === "有気", vd = stim.aspiration === "有声";
+  const fric = /^\/?f/.test(stim.ipa || "");
+  const placeVOT = { "両唇": [12, 65], "歯茎": [15, 70], "軟口蓋": [25, 85] };
+  const [vu, va] = placeVOT[stim.place] || [15, 75];
+  const vot = isTarget ? (vd ? 5 : asp ? va : vu) / 1000 : (fric ? 0.09 : 0);
+  const pv = vd ? 0.07 : 0, MUR = [[250, 80], [1000, 300], [2500, 400]];
+  const F = { "a": [[750, 90], [1250, 110], [2600, 160]], "i": [[290, 60], [2250, 120], [3000, 160]],
+              "u": [[320, 60], [800, 90], [2300, 160]], "ɔ": [[570, 80], [880, 90], [2500, 160]],
+              "o": [[450, 70], [800, 90], [2500, 160]], "ɤ": [[480, 80], [1400, 110], [2500, 160]] };
+  const vF = F[(stim.vowel || "a")[0]] || F["a"];
+  const f0 = stim.talker === "T2" ? 210 : stim.take === "2" ? 122 : 115, vowel = 0.26;
+  const total = 0.02 + pv + vot + vowel + 0.03;
+  const buf = ctx.createBuffer(1, Math.ceil(total * sr), sr), d = buf.getChannelData(0);
+  const voiced = (t, form) => { let s = 0; for (let h = 1; h * f0 < 4500; h++) { const f = h * f0; let g = 0;
+      for (const [Fq, B] of form) g += 1 / (1 + ((f - Fq) / B) ** 2); s += g * Math.sin(2 * Math.PI * f * t) / Math.sqrt(h); } return s * 0.12; };
+  const env = (tt, dur) => Math.max(0, Math.min(1, tt / 0.015, (dur - tt) / 0.03));
+  let t = 0.02; const seg = [];
+  if (pv) { seg.push([t, pv, MUR, 0.35]); t += pv; }
+  const tb = t; t += vot; seg.push([t, vowel, vF, 1]);
+  let lp = 0;
+  for (let i = 0; i < d.length; i++) {
+    const tt = i / sr; let v = 0;
+    for (const [st, du, form, g] of seg) if (tt >= st && tt < st + du) v += voiced(tt, form) * env(tt - st, du) * g;
+    if (isTarget) {
+      if (tt >= tb && tt < tb + 0.006) v += (Math.random() * 2 - 1) * 0.5;
+      if (tt >= tb + 0.004 && tt < tb + vot) { lp = 0.6 * lp + 0.4 * (Math.random() * 2 - 1); v += lp * (asp ? 0.25 : 0.08); }
+    } else if (fric && tt >= tb && tt < tb + vot) v += (Math.random() * 2 - 1) * 0.12;
+    d[i] = v;
+  }
+  return buf;
+}
+// Optional in-browser preparation (same as the offline version): trim silence (keep 100/150 ms), 10-ms fades, speech RMS −20 dBFS.
+function prepBuffer(ctx, buf) {
+  const sr = buf.sampleRate, d = buf.getChannelData(0), fr = Math.round(sr * 0.005), n = Math.floor(d.length / fr);
+  const db = new Float32Array(n);
+  for (let i = 0; i < n; i++) { let e = 0; for (let k = i * fr; k < (i + 1) * fr; k++) e += d[k] * d[k]; db[i] = 10 * Math.log10(e / fr + 1e-12); }
+  const sorted = Array.from(db).sort((a, b) => a - b), pct = p => sorted[Math.min(n - 1, Math.floor(p * (n - 1)))];
+  const ref = pct(0.97), noise = pct(0.20);
+  const e = db.slice(); const edgeA = Math.min(n, Math.round(0.2 / 0.005)), edgeB = Math.min(n, Math.round(0.3 / 0.005));
+  for (let i = 0; i < edgeA; i++) e[i] = noise; for (let i = n - edgeB; i < n; i++) e[i] = noise;
+  const thr = Math.max(ref - 30, noise + 15);
+  let segs = [];
+  for (let i = 0; i < n;) { if (e[i] > thr) { let j = i; while (j < n && e[j] > thr) j++; const L = segs[segs.length - 1];
+      if (L && i - L[1] < 10) L[1] = j; else segs.push([i, j]); i = j; } else i++; }
+  segs = segs.filter(s => s[1] - s[0] >= 12);
+  let st = 0, en = n;
+  if (segs.length) {
+    let k = 0, best = -Infinity; segs.forEach((s, q) => { for (let i = s[0]; i < s[1]; i++) if (e[i] > best) { best = e[i]; k = q; } });
+    let a = k, b = k;
+    while (a > 0 && segs[a][0] - segs[a - 1][1] < 120) a--;
+    while (b < segs.length - 1 && segs[b + 1][0] - segs[b][1] < 120) b++;
+    st = segs[a][0]; en = segs[b][1];
+    let lim = Math.max(0, st - 50); while (st > lim && db[st - 1] > noise + 6) st--;
+    lim = Math.min(n, en + 60); while (en < lim && db[en] > noise + 6) en++;
+  }
+  const s0 = Math.max(0, st * fr - Math.round(0.10 * sr)), s1 = Math.min(d.length, en * fr + Math.round(0.15 * sr));
+  const frames = []; for (let i = Math.floor(s0 / fr); i < Math.floor(s1 / fr); i++) frames.push(db[i]);
+  frames.sort((a, b) => b - a); const top = frames.slice(0, Math.max(1, Math.ceil(frames.length / 2)));
+  const lin = top.reduce((a, v) => a + Math.pow(10, v / 10), 0) / top.length, rmsDb = 10 * Math.log10(lin + 1e-12);
+  let pk = 0; for (let i = s0; i < s1; i++) pk = Math.max(pk, Math.abs(d[i]));
+  let g = Math.pow(10, (-20 - rmsDb) / 20); if (pk * g > 0.966) g = 0.966 / pk;
+  const out = ctx.createBuffer(1, s1 - s0, sr), o = out.getChannelData(0), fade = Math.round(0.01 * sr);
+  for (let i = 0; i < s1 - s0; i++) { let w = 1; if (i < fade) w = i / fade; else if (i > s1 - s0 - fade) w = (s1 - s0 - i) / fade; o[i] = d[s0 + i] * g * w; }
+  return { buf: out, trimStartMs: s0 / sr * 1000 };
+}
+function bufferFor(stim) {
+  if (S.demo) { const k = "demo:" + stim.id; if (!S.buffers[k]) S.buffers[k] = synthBuffer(stim); return S.buffers[k]; }
+  return S.buffers[baseName(stim.file)];
+}
+function targetOnsetOf(stim) {
+  if (S.demo) return 0;
+  const o = S.onsets[baseName(stim.file)];
+  return o != null ? o : 0;
+}
+function rtReferenceOf(stim) {
+  if (S.demo) return "ファイルの開始";
+  return S.onsets[baseName(stim.file)] ? "目標語の開始" : (CFG.autoPrep ? "音声の開始（自動調整後）" : "ファイルの開始");
+}
+function schedule(buffer, whenCtx) {
+  const ctx = getCtx();
+  const src = ctx.createBufferSource(); src.buffer = buffer; src.connect(ctx.destination);
+  src.start(whenCtx);
+  const lag = (ctx.outputLatency || 0) * 1000;
+  const onsetPerf = performance.now() + (whenCtx - ctx.currentTime) * 1000 + lag;
+  return { onsetPerf, offsetPerf: onsetPerf + buffer.duration * 1000, src };
+}
+
+/* ---------- loading (starts in the background as soon as the page opens) ---------- */
+async function fetchRetry(url, tries = 3) {
+  for (let k = 0; ; k++) {
+    try { const r = await fetch(url, { cache: "force-cache" }); if (!r.ok) throw new Error(r.status + " " + url); return r; }
+    catch (e) { if (k >= tries - 1) throw e; await sleep(800 * (k + 1)); }
+  }
+}
+function loadAll(onProgress) {
+  if (S.loadP) return S.loadP;
+  S.loadP = (async () => {
+    let csv;
+    try { csv = await (await fetchRetry(CFG.stimuliCsv + "?v=" + Date.now(), 2)).text(); }
+    catch (e) { csv = null; }
+    if (!csv && !S.demo) throw new Error("stimuli.csv: " + CFG.stimuliCsv);
+    S.stimuli = prepareStimuli(parseCSV(csv || EMBED_CSV));
+    if (S.demo) { onProgress && onProgress(1, 1); return; }
+    const files = [...new Set(S.stimuli.map(s => s.file).filter(Boolean))];
+    S.stimuli.forEach(s => { if (s.target_onset_ms !== null) S.onsets[baseName(s.file)] = s.target_onset_ms; });
+    const raw = {}; let done = 0; const errs = [];
+    const queue = files.slice();
+    const worker = async () => { while (queue.length) { const f = queue.shift();
+      try { raw[f] = await (await fetchRetry(CFG.audioBase + f.split("/").map(encodeURIComponent).join("/"))).arrayBuffer(); }
+      catch (e) { errs.push(f); }
+      onProgress && onProgress(++done, files.length * 2); } };
+    await Promise.all(Array.from({ length: 6 }, worker));
+    if (errs.length) { S.loadErr = errs; throw new Error("missing audio: " + errs.slice(0, 5).join(", ") + (errs.length > 5 ? " …" : "")); }
+    const ctx = getCtx();
+    for (const f of files) {
+      let buf = await decode(ctx, raw[f]);
+      if (CFG.autoPrep) { const r = prepBuffer(ctx, buf); buf = r.buf;
+        if (S.onsets[baseName(f)] != null) S.onsets[baseName(f)] = Math.max(0, Math.round(S.onsets[baseName(f)] - r.trimStartMs)); }
+      S.buffers[baseName(f)] = buf;
+      onProgress && onProgress(++done, files.length * 2);
+    }
+  })();
+  return S.loadP;
+}
+
+/* ---------- counterbalancing (offline version と同じ) ---------- */
+function idNumber(id) { const m = String(id || "").match(/(\d+)\s*$/); return m ? parseInt(m[1], 10) : null; }
+function resolveCounterbalance(id, orderSel, keysSel) {
+  const n = idNumber(id), odd = n === null ? true : n % 2 === 1;
+  return { order: orderSel === "auto" ? (odd ? "ident,ax" : "ax,ident") : orderSel,
+    keys: keysSel === "auto" ? (odd ? "A" : "B") : keysSel,
+    group: (orderSel === "auto" || keysSel === "auto") ? (n === null ? "IDに番号なし→奇数扱い" : (odd ? "奇数" : "偶数")) : "手動" };
+}
+
+/* ---------- trial lists (offline version と同じ) ---------- */
+function noAdjacentPair(trials) {
+  for (let k = 0; k < 200; k++) {
+    let bad = false;
+    for (let i = 1; i < trials.length; i++) if (trials[i].pair_id === trials[i-1].pair_id) { bad = true; break; }
+    if (!bad) return trials;
+    shuffle(trials);
+  }
+  return trials;
+}
+let TALKER_PLAN = null;
+function talkerPlan() {
+  if (TALKER_PLAN) return TALKER_PLAN;
+  const tg = S.stimuli.filter(s => s.type === "target");
+  const talkers = [...new Set(tg.map(s => s.voice))].sort();
+  const pairs = shuffle([...new Set(tg.map(s => s.pair_id))]);
+  const plan = {};
+  pairs.forEach((p, i) => { plan[p] = { first: talkers[i % talkers.length], second: talkers[(i + 1) % talkers.length] }; });
+  return (TALKER_PLAN = plan);
+}
+function identTrials(kind) {
+  let pool = S.stimuli.filter(s => s.type === kind && s.task !== "ax");
+  let t = [];
+  if (kind === "practice") {
+    if (!pool.length) return [];
+    const byItem = (arr) => { const seen = new Set(); return shuffle(arr.slice()).filter(x => !seen.has(x.item) && seen.add(x.item)); };
+    const cats = ["無気", "有気", "有声"].map(c => byItem(pool.filter(x => x.aspiration === c))).filter(a => a.length);
+    const other = byItem(pool.filter(x => !x.aspiration));
+    for (let i = 0; i < S.settings.practice; i++) {
+      const src = cats.length ? cats[i % cats.length] : other;
+      if (src.length) t.push(src[Math.floor(i / Math.max(1, cats.length)) % src.length]);
+    }
+    t = shuffle(t).map(s => ({ task: "ident", a: s, pair_id: s.pair_id }));
+  } else {
+    if (S.settings.identTalkers === "one") {
+      const plan = talkerPlan();
+      pool = pool.filter(s => { const p = plan[s.pair_id]; if (!p) return true; return s.voice === (/中/.test(s.position) ? p.second : p.first); });
+    }
+    for (let r = 0; r < S.settings.identReps; r++) pool.forEach(s => t.push({ task: "ident", a: s, pair_id: s.pair_id, rep: r + 1 }));
+    shuffle(t); if (S.settings.noRepeat) noAdjacentPair(t);
+  }
+  return t;
+}
+function axTrials(kind) {
+  const pool = S.stimuli.filter(s => s.type === kind && s.task !== "ident" && (kind === "practice" || !/中/.test(s.position)));
+  const groups = {};
+  pool.forEach(s => { const k = s.pair_id + "|" + s.position; (groups[k] = groups[k] || []).push(s); });
+  const t = [];
+  const short = kind !== "practice" && S.settings.axCombos === "4";
+  Object.values(groups).forEach(g => {
+    const items = [...new Set(g.map(s => s.item))];
+    const talkers = [...new Set(g.map(s => s.voice))].sort();   // "voice" = talker + take
+    const get = (item, talker) => g.find(s => s.item === item && s.voice === talker);
+    const talkerPairs = [];
+    talkers.forEach(t1 => talkers.forEach(t2 => { if (t1 !== t2) talkerPairs.push([t1, t2]); }));
+    if (!talkerPairs.length) talkerPairs.push([talkers[0], talkers[0]]);
+    let combos = [];
+    for (const i of items) for (const j of items) combos.push([i, j]);
+    if (short && items.length > 2) {
+      combos = items.map(i => [i, i]);
+      for (let a = 0; a < items.length; a++) for (let b = a + 1; b < items.length; b++)
+        combos.push(Math.random() < 0.5 ? [items[a], items[b]] : [items[b], items[a]]);
+    }
+    if (short) {
+      const orders = shuffle(combos.map((_, k) => talkerPairs[k % talkerPairs.length]));
+      combos.forEach(([i, j], k) => { const [t1, t2] = orders[k]; push(get(i, t1), get(j, t2), i === j); });
+    } else {
+      for (const [t1, t2] of talkerPairs) for (const [i, j] of combos) push(get(i, t1), get(j, t2), i === j);
+    }
+  });
+  function push(A, X, same) {
+    if (!A || !X) return;
+    t.push({ task: "ax", a: A, b: X, same, pair_id: A.pair_id, order: (A.aspiration && X.aspiration) ? `${A.aspiration}-${X.aspiration}` : "" });
+  }
+  let out = [];
+  if (kind === "practice") {
+    shuffle(t);
+    const sm = t.filter(x => x.same), df = t.filter(x => !x.same);
+    for (let i = 0; i < S.settings.practice; i++) { const src = i % 2 ? df : sm; if (src.length) out.push(src[Math.floor(i / 2) % src.length]); }
+    shuffle(out);
+  } else { for (let r = 0; r < S.settings.axReps; r++) t.forEach(x => out.push({ ...x, rep: r + 1 })); shuffle(out); if (S.settings.noRepeat) noAdjacentPair(out); }
+  return out;
+}
+
+/* ---------- experiment screens ---------- */
+let keyHandler = null;
+document.addEventListener("keydown", (e) => { if (keyHandler) keyHandler(e); });
+function stage(html) { $("stage").innerHTML = html; }
+function waitTap(html, label) {
+  stage(`<div class="msg">${html}</div><button class="wide" id="goBtn" style="max-width:420px">${label || T("next")}</button>`);
+  return new Promise(res => {
+    const go = () => { keyHandler = null; res(); };
+    keyHandler = (e) => { if (e.code === "Space" || e.code === "Enter") { e.preventDefault(); go(); } };
+    $("goBtn").onclick = go;
+  });
+}
+const CAT_ORDER = ["有声", "無気", "有気"];
+function keyForCat(c) {
+  if (c === "有声") return "D";
+  const swap = S.settings.keys === "B";
+  return (c === "無気") !== swap ? "F" : "J";
+}
+function identOptions(tr) {
+  const pool = S.stimuli.filter(s => s.pair_id === tr.a.pair_id && s.type === tr.a.type);
+  const byCat = {}; pool.forEach(s => { if (s.aspiration && !byCat[s.aspiration]) byCat[s.aspiration] = s; });
+  const cats = CAT_ORDER.filter(c => byCat[c]);
+  if (cats.length >= 2) return cats.map(c => ({ val: c, key: keyForCat(c),
+    html: `<span class="cat">${T("cat")[c]}</span><span class="sym">${esc(byCat[c].symbol || byCat[c].ipa.replace(/\//g, ""))}</span><span class="th">${esc(byCat[c].word)}</span>` }));
+  const pc = CAT_ORDER.filter(c => S.stimuli.some(s => s.type === tr.a.type && s.task !== "ax" && s.aspiration === c));
+  return pc.map(c => ({ val: c, key: keyForCat(c), html: `<span style="font-size:20px">${T("cat")[c]}</span><span class="cat" style="margin-top:4px">${T("catEx")[c]}</span>` }));
+}
+function choicesHTML(tr) {
+  let opts;
+  if (tr.task === "ax") {
+    const swap = S.settings.keys === "B";
+    opts = [{ val: "同じ", key: swap ? "J" : "F", html: T("same") }, { val: "違う", key: swap ? "F" : "J", html: T("diff") }];
+  } else opts = identOptions(tr);
+  opts.sort((a, b) => "DFJ".indexOf(a.key) - "DFJ".indexOf(b.key));      // button order (left → right) = key order D F J
+  const map = {}; opts.forEach(o => { map[o.key] = o.val; });
+  return { html: `<div class="choices">${opts.map(o =>
+      `<button class="choice${tr.task === "ax" ? " ax" : ""}" data-val="${o.val}" data-key="${o.key}">${o.html}<span class="key">${o.key}</span></button>`).join("")}</div>`, map };
+}
+function setProgress(label, i, n) {
+  $("ptxt").textContent = label ? `${label} ${i}/${n}` : "";
+  $("pbar").style.width = n ? (100 * i / n) + "%" : "0";
+}
+
+async function runTrial(tr, idx, total, blockName) {
+  setProgress((tr.task === "ident" ? T("progIdent") : T("progAx")) + (blockName === "practice" ? "・" + T("practice") : ""), idx + 1, total);
+  const ch = choicesHTML(tr);
+  stage(`<div class="fix" id="fix">+</div>${ch.html}<div class="fb" id="fb"></div>`);
+  const btns = Array.from(document.querySelectorAll(".choice"));
+  btns.forEach(b => b.disabled = true);
+  await sleep(500);
+
+  const ctx = getCtx(); if (ctx.state !== "running") { try { await ctx.resume(); } catch (e) {} }
+  const t0 = ctx.currentTime + 0.1;
+  let target;
+  const bufA = bufferFor(tr.a);
+  let tStim;
+  if (tr.task === "ident") { target = schedule(bufA, t0); tStim = tr.a; }
+  else { const bufB = bufferFor(tr.b); schedule(bufA, t0); target = schedule(bufB, t0 + bufA.duration + S.settings.isi / 1000); tStim = tr.b; }
+  const tOn = targetOnsetOf(tStim);
+  const rtRef = rtReferenceOf(tStim);
+  target.onsetPerf += tOn;
+  $("fix").textContent = "♪";
+
+  const resp = await new Promise(resolve => {
+    let done = false, timer = null;
+    const finish = (val, key, how, t) => {
+      if (done) return;
+      if (t < target.onsetPerf) return;   // ignore responses before the (second) stimulus starts
+      done = true; keyHandler = null; clearTimeout(timer);
+      resolve({ val, key, how, t });
+    };
+    setTimeout(() => btns.forEach(b => { b.disabled = false; b.classList.add("active"); }), Math.max(0, target.onsetPerf - performance.now()));
+    keyHandler = (e) => {
+      if (e.repeat) return;
+      const k = { KeyD: "D", KeyF: "F", KeyJ: "J" }[e.code];
+      if (k && ch.map[k] !== undefined) finish(ch.map[k], k, "key", performance.now());
+    };
+    // pointerdown = the moment the finger touches the button (no click delay)
+    btns.forEach(b => b.addEventListener("pointerdown", (e) => { e.preventDefault();
+      if (!b.disabled) finish(b.dataset.val, b.dataset.key, e.pointerType === "touch" ? "touch" : e.pointerType === "pen" ? "pen" : "click", performance.now()); }));
+    if (S.settings.timeout > 0) {
+      const ms = target.offsetPerf - performance.now() + S.settings.timeout;
+      timer = setTimeout(() => { if (!done) { done = true; keyHandler = null; resolve({ val: "timeout", key: "", how: "timeout", t: performance.now() }); } }, ms);
+    }
+  });
+  $("fix").textContent = "";
+  btns.forEach(b => { b.disabled = true; b.classList.remove("active"); if (b.dataset.val === resp.val) b.classList.add("chosen"); });
+
+  const correctAns = tr.task === "ident" ? tr.a.aspiration : (tr.same ? "同じ" : "違う");
+  const correct = correctAns === "" || resp.how === "timeout" ? "" : (resp.val === correctAns ? 1 : 0);
+  S.trialOverall = (S.trialOverall || 0) + 1;
+  const respWord = tr.task === "ident" ? (S.stimuli.find(s => s.pair_id === tr.a.pair_id && s.type === tr.a.type && s.aspiration === resp.val) || {}).word || "" : "";
+  const setSize = new Set(S.stimuli.filter(s => s.pair_id === tr.a.pair_id && s.type === tr.a.type).map(s => s.item)).size;
+  const axContrast = tr.task !== "ax" ? "" : tr.same ? (tr.a.aspiration ? `同じ（${tr.a.aspiration}）` : "同じ") :
+    CAT_ORDER.filter(c => c === tr.a.aspiration || c === tr.b.aspiration).join("-");
+  const P = S.participant;
+  const row = {
+    participant_id: P.id, task: tr.task === "ident" ? "識別" : "AX弁別", phase: blockName === "practice" ? "練習" : "本番",
+    trial: idx + 1, trial_overall: S.trialOverall, task_position: S.taskPosition, task_order: S.settings.order.split(",").map(t => t === "ident" ? "識別" : "AX弁別").join("→"),
+    counterbalance: S.settings.cbGroup,
+    item: tr.b ? `${tr.a.item}-${tr.b.item}` : tr.a.item, talker: tr.b ? `${tr.a.talker}-${tr.b.talker}` : tr.a.talker,
+    correct_answer: correctAns, response: resp.val, correct,
+    rt_ms: resp.how === "timeout" ? "" : Math.round(resp.t - target.onsetPerf),
+    rt_from_offset_ms: resp.how === "timeout" ? "" : Math.round(resp.t - target.offsetPerf),
+    rt_reference: rtRef, target_onset_ms: tOn,
+    item1: tr.a.item, talker1: tr.a.talker, item2: tr.b ? tr.b.item : "", talker2: tr.b ? tr.b.talker : "",
+    take: tr.b ? `${tr.a.take}-${tr.b.take}` : tr.a.take, take1: tr.a.take, take2: tr.b ? tr.b.take : "",
+    pair_id: tr.a.pair_id, set_type: setSize >= 3 ? "三つ組" : "ペア", position: tr.a.position, condition: /中/.test(tr.a.position) ? "文中" : "単独",
+    condition_en: /中/.test(tr.a.position) ? "sentence" : "isolation", place: tr.a.place, vowel: tr.a.vowel, coda: tr.a.coda, tone: tr.a.tone,
+    aspiration: tr.task === "ident" ? tr.a.aspiration : "", category: tr.task === "ident" ? tr.a.aspiration : axContrast,
+    category_en: tr.task === "ident" ? ({ "有声": "voiced", "無気": "unasp", "有気": "asp" }[tr.a.aspiration] || "") : "",
+    response_word: respWord, aspiration1: tr.a.aspiration, aspiration2: tr.b ? tr.b.aspiration : "",
+    ax_type: tr.task === "ax" ? (tr.same ? "同じ" : "違う") : "", ax_order: tr.order || "", ax_contrast: axContrast,
+    word: tr.b ? `${tr.a.word}-${tr.b.word}` : tr.a.word,
+    rep: tr.rep || "", response_key: resp.key, response_mode: resp.how,
+    file1: tr.a.file, file2: tr.b ? tr.b.file : "",
+    audio_prep: S.demo ? "" : (CFG.autoPrep ? 1 : "書き出し済み"),
+    stim_duration_ms: Math.round(bufA.duration * 1000), stim2_duration_ms: tr.b ? Math.round(bufferFor(tr.b).duration * 1000) : "",
+    isi_ms: tr.task === "ax" ? S.settings.isi : "",
+    group: P.group, level: P.level, study_months: P.months, stay_months: P.stay,
+    age: P.age, gender: P.gender, l1: P.l1, region: P.region, other_languages: P.other, hearing: P.hearing, note: P.note,
+    session_start: S.sessionStart, key_mapping: S.settings.keys === "A" ? "A標準" : "B逆", isi_setting_ms: S.settings.isi, iti_ms: S.settings.iti, demo: S.demo ? 1 : 0,
+    timestamp: nowStamp(),
+    session_id: S.sessionId, online: 1, lang: S.lang, device: P.device, audio_output: P.output, headphone_check: S.hpScore,
+    base_latency_ms: Math.round((ctx.baseLatency || 0) * 1000), output_latency_ms: Math.round((ctx.outputLatency || 0) * 1000),
+    screen: `${screen.width}x${screen.height}@${window.devicePixelRatio || 1}`, user_agent: navigator.userAgent,
+  };
+  S.results.push(row); autosave();
+  if (S.results.length - S.sent >= CFG.sendEvery) flush();
+
+  if (blockName === "practice") {
+    const fb = $("fb");
+    if (resp.how === "timeout") { fb.textContent = T("timeout"); fb.className = "fb ng"; }
+    else if (correctAns === "") { fb.textContent = ""; fb.className = "fb"; }
+    else if (correct) { fb.textContent = T("ok"); fb.className = "fb ok"; }
+    else { const lab = tr.task === "ident" ? T("cat")[correctAns] + (tr.a.word ? "・" + tr.a.word : "") : (correctAns === "同じ" ? T("same") : T("diff"));
+      fb.textContent = T("ng")(lab); fb.className = "fb ng"; }
+    await sleep(900);
+  } else if (resp.how === "timeout") { $("fb").textContent = T("timeout"); $("fb").className = "fb ng"; await sleep(600); }
+  await sleep(S.settings.iti);
+}
+
+function instr(task) {
+  const A = S.settings.keys === "A";
+  return task === "ident" ? T("identI")(T("keysIdent")(A)) : T("axI")(T("keysAx")(A));
+}
+async function runBlock(task, kind) {
+  const trials = task === "ident" ? identTrials(kind) : axTrials(kind);
+  if (!trials.length) return;
+  for (let i = 0; i < trials.length; i++) {
+    if (S.aborted) return;
+    if (kind === "target" && S.settings.breakEvery > 0 && i > 0 && i % S.settings.breakEvery === 0) {
+      setProgress("", 0, 0); flush();
+      await waitTap(T("rest")(i, trials.length), T("cont"));
+    }
+    await runTrial(trials[i], i, trials.length, kind === "practice" ? "practice" : "main");
+  }
+}
+
+async function volumeCheck() {
+  const pool = S.stimuli.filter(s => s.type === "practice" && s.task === "ax");
+  const samples = pool.length ? pool : S.stimuli.filter(s => s.type === "practice");
+  if (!samples.length) return;
+  let k = 0;
+  const playOne = async () => { const ctx = getCtx(); if (ctx.state !== "running") { try { await ctx.resume(); } catch (e) {} }
+    const s = samples[k++ % samples.length]; const b = bufferFor(s); if (b) schedule(b, ctx.currentTime + 0.05); };
+  setProgress("", 0, 0);
+  stage(`<div class="msg"><b>${T("volTitle")}</b>\n${T("vol")}</div>
+    <button class="secondary wide" id="volPlay" style="max-width:420px">${T("volPlay")}</button>
+    <p class="note" style="max-width:420px">${T("volNoSound")}</p>
+    <button class="wide" id="volNext" style="max-width:420px">${T("next")}</button>`);
+  $("volPlay").onclick = playOne;
+  const done = new Promise(res => {
+    keyHandler = (e) => { if (e.code === "KeyP" && !e.repeat) playOne(); else if (e.code === "Space") { e.preventDefault(); keyHandler = null; res(); } };
+    $("volNext").onclick = () => { keyHandler = null; res(); };
+  });
+  await sleep(300); playOne();
+  await done;
+}
+
+// Headphone screening: Woods, Siegel, Traer & McDermott (2017), Attention, Perception, & Psychophysics 79, 2064–2072.
+// Three 200-Hz tones; one is 6 dB softer, one is presented in antiphase between the ears (sounds softer over loudspeakers).
+// Correct = the −6 dB tone. 6 trials. Score is only recorded (no exclusion inside the program).
+function hpBuffer(kind) {   // kind: "ref" | "soft" | "anti"
+  const ctx = getCtx(), sr = ctx.sampleRate, dur = 1.0, n = Math.round(sr * dur), ramp = 0.1;
+  const b = ctx.createBuffer(2, n, sr), L = b.getChannelData(0), R = b.getChannelData(1);
+  const amp = 0.25 * (kind === "soft" ? Math.pow(10, -6 / 20) : 1);
+  for (let i = 0; i < n; i++) {
+    const t = i / sr, w = Math.min(1, t / ramp, (dur - t) / ramp), v = amp * w * Math.sin(2 * Math.PI * 200 * t);
+    L[i] = v; R[i] = kind === "anti" ? -v : v;
+  }
+  return b;
+}
+async function headphoneCheck() {
+  const kinds = ["ref", "soft", "anti"], bufs = Object.fromEntries(kinds.map(k => [k, hpBuffer(k)]));
+  await waitTap(`<b>${T("hpTitle")}</b>\n${T("hp")}`, T("start"));
+  let score = 0; const N = 6;
+  for (let t = 0; t < N; t++) {
+    setProgress("", t, N);
+    const order = shuffle(kinds.slice());
+    stage(`<div class="msg c">${T("hpQ")}</div><div class="hp">${[1, 2, 3].map(i => `<button data-i="${i - 1}" disabled>${i}</button>`).join("")}</div>`);
+    const btns = Array.from(document.querySelectorAll(".hp button"));
+    await sleep(400);
+    const ctx = getCtx(); if (ctx.state !== "running") { try { await ctx.resume(); } catch (e) {} }
+    const t0 = ctx.currentTime + 0.1;
+    order.forEach((k, i) => schedule(bufs[k], t0 + i * 1.5));
+    await sleep(100 + 2 * 1500 + 1000);
+    btns.forEach(b => { b.disabled = false; b.classList.add("active"); });
+    const ans = await new Promise(res => {
+      btns.forEach(b => b.onclick = () => res(+b.dataset.i));
+      keyHandler = (e) => { const m = { Digit1: 0, Digit2: 1, Digit3: 2, Numpad1: 0, Numpad2: 1, Numpad3: 2 }[e.code]; if (m !== undefined) { keyHandler = null; res(m); } };
+    });
+    keyHandler = null;
+    if (order[ans] === "soft") score++;
+    await sleep(400);
+  }
+  S.hpScore = score;   // number correct out of 6 (Woods et al. 2017: pass = 5 or 6)
+  setProgress("", 0, 0);
+}
+
+async function runExperiment() {
+  const order = S.settings.order.split(",");
+  await volumeCheck();
+  if (CFG.headphoneCheck && !S.aborted) await headphoneCheck();
+  for (let k = 0; k < order.length; k++) {
+    const task = order[k];
+    S.taskPosition = k + 1;
+    if (S.aborted) break;
+    setProgress("", 0, 0);
+    await waitTap(instr(task) + (S.settings.practice > 0 ? "\n" + T("practiceFirst") : ""), T("start"));
+    if (S.settings.practice > 0) {
+      await runBlock(task, "practice");
+      if (S.aborted) break;
+      setProgress("", 0, 0);
+      await waitTap(T("practiceEnd") + "\n" + (task === "ident" ? T("keysIdent")(S.settings.keys === "A") : T("keysAx")(S.settings.keys === "A")), T("start"));
+    }
+    await runBlock(task, "target");
+    flush();
+    if (k < order.length - 1 && !S.aborted) { setProgress("", 0, 0); await waitTap(T("taskEnd"), T("next")); }
+  }
+  finish();
+}
+
+/* ---------- results: send to Google Apps Script ---------- */
+const COLS = ["participant_id","group","task","phase","trial","trial_overall","task_position","task_order","counterbalance",
+  "item","talker","pair_id","set_type","condition","condition_en","place","category","category_en",
+  "correct_answer","response","response_word","correct","rt_ms","rt_from_offset_ms","rt_reference","target_onset_ms",
+  "take","item1","talker1","take1","item2","talker2","take2","position","vowel","coda","tone","aspiration","aspiration1","aspiration2","ax_type","ax_order","ax_contrast","word",
+  "rep","response_key","response_mode","file1","file2","stim_duration_ms","stim2_duration_ms","isi_ms",
+  "level","study_months","stay_months","age","gender","l1","region","other_languages","hearing","note",
+  "session_start","key_mapping","isi_setting_ms","iti_ms","audio_prep","demo","timestamp",
+  // online version only
+  "session_id","online","lang","device","audio_output","headphone_check","base_latency_ms","output_latency_ms","screen","user_agent"];
+function resultName(pid) { return `知覚実験_オンライン_${(pid || "noid").replace(/[^\w\-]/g, "_")}_${fileStamp()}.csv`; }
+function autosave() {
+  try { localStorage.setItem(STORE + S.sessionId, JSON.stringify({ pid: S.participant.id, sid: S.sessionId, rows: S.results, sent: S.sent, done: !!S.finished })); } catch (e) {}
+}
+async function post(payload) {
+  const body = JSON.stringify(payload);
+  // text/plain = "simple" request (no CORS preflight), which Apps Script accepts
+  const r = await fetch(CFG.endpoint, { method: "POST", body, headers: { "Content-Type": "text/plain;charset=utf-8" }, redirect: "follow" });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || "server error");
+  return j;
+}
+let flushing = null;
+function flush() {
+  if (!CFG.endpoint || S.demo && !QS.get("send")) return Promise.resolve(true);
+  if (flushing) return flushing.then(() => S.sent >= S.results.length || flush());
+  const upto = S.results.length;
+  if (S.sent >= upto) return Promise.resolve(true);
+  flushing = post({ action: "append", session_id: S.sessionId, participant_id: S.participant.id, cols: COLS, rows: S.results.slice(S.sent, upto) })
+    .then(() => { S.sent = Math.max(S.sent, upto); autosave(); return true; })
+    .catch(() => false)
+    .finally(() => { flushing = null; });
+  return flushing;
+}
+// When the page is hidden/closed, try once more with sendBeacon (the server ignores rows it already has).
+function beacon() {
+  if (!CFG.endpoint || S.demo || S.sent >= S.results.length || !navigator.sendBeacon) return;
+  try { navigator.sendBeacon(CFG.endpoint, new Blob([JSON.stringify({ action: "append", session_id: S.sessionId, participant_id: S.participant.id,
+    cols: COLS, rows: S.results.slice(S.sent) })], { type: "text/plain;charset=utf-8" })); } catch (e) {}
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") beacon(); });
+window.addEventListener("pagehide", beacon);
+
+async function finish() {
+  if (S.finished) return; S.finished = true;
+  keyHandler = null; $("abortBtn").style.display = "none"; setProgress("", 0, 0);
+  try { S.wake && S.wake.release(); } catch (e) {}
+  autosave();
+  const head = `<div class="msg c">${S.aborted ? T("aborted") : T("endTitle")}</div>
+    <div class="card" style="max-width:420px;width:100%"><div class="note">${T("yourId")}</div><div class="bigid">${esc(S.participant.id)}</div>
+    <div class="note">${T("idNote")}</div></div>`;
+  const render = (state) => {
+    const st = !CFG.endpoint ? T("noEndpoint") : S.demo && !QS.get("send") ? T("demo") : state === "sending" ? T("sending") : state ? T("sentOk") : T("sentNg");
+    stage(head + `<div class="status ${state === false ? "err" : ""}" style="max-width:420px;width:100%">${esc(st)}</div>
+      <div style="display:flex;gap:10px;max-width:420px;width:100%;margin-top:10px">
+        ${state === false ? `<button style="flex:1" id="retryBtn">${T("retry")}</button>` : ""}
+        <button class="secondary" style="flex:1" id="csvBtn">${T("csv")}</button></div>
+      ${CFG.contact ? `<p class="note">${T("contact")}${esc(CFG.contact)}</p>` : ""}`);
+    $("csvBtn").onclick = () => download(toCSV(S.results, COLS), resultName(S.participant.id));
+    if ($("retryBtn")) $("retryBtn").onclick = send;
+  };
+  const send = async () => { render("sending"); let ok = false; for (let k = 0; k < 3 && !ok; k++) { ok = await flush(); if (!ok) await sleep(1500); }
+    if (ok && S.sent >= S.results.length) { try { localStorage.removeItem(STORE + S.sessionId); } catch (e) {} }
+    render(ok && S.sent >= S.results.length); };
+  if (!CFG.endpoint || (S.demo && !QS.get("send"))) render(true); else send();
+}
+
+/* ---------- registration ---------- */
+async function register(info) {
+  if (!CFG.endpoint || S.demo) return null;
+  const r = await post({ action: "register", session_id: S.sessionId, requested_id: info.id, info });
+  return r.id;
+}
+function opts(list, sel) { return list.map(o => Array.isArray(o) ? `<option value="${esc(o[0])}"${o[0] === sel ? " selected" : ""}>${esc(o[1])}</option>`
+  : `<option${o === sel ? " selected" : ""}>${esc(o)}</option>`).join(""); }
+const JA_GROUPS = TX.ja.groups, JA_LEVELS = TX.ja.levels;
+function langBar() {
+  return `<div class="lang"><button class="${S.lang === "ja" ? "" : "secondary"}" data-lang="ja">日本語</button><button class="${S.lang === "th" ? "" : "secondary"}" data-lang="th">ภาษาไทย</button></div>`;
+}
+function bindLang(rerender) { document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { S.lang = b.dataset.lang; document.documentElement.lang = S.lang; rerender(); }); }
+
+let FORM = { id: nfc(QS.get("id") || "").toUpperCase(), group: "", level: "", months: "", stay: "", age: "", gender: "", l1: "", region: "", other: "", hearing: "なし",
+  device: /iPad|Tablet/i.test(navigator.userAgent) ? "タブレット" : /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "スマートフォン" : "パソコン", output: "", consent: false };
+
+function screenWelcome() {
+  $("setup").innerHTML = `${langBar()}<h1>${T("title")}</h1><p class="note">${T("sub")}</p>
+    <div class="card">${T("intro")}
+      ${CFG.consentUrl ? `<p><a href="${esc(CFG.consentUrl)}" target="_blank" rel="noopener">${T("consentLink")}</a></p>` : ""}
+      <label class="check"><input type="checkbox" id="consent" ${FORM.consent ? "checked" : ""}><span>${T("consent")}</span></label>
+      <button class="wide" id="toForm" ${FORM.consent ? "" : "disabled"}>${T("next")}</button>
+      ${S.demo ? `<div class="status">${T("demo")}</div>` : ""}${!CFG.endpoint ? `<div class="status">${T("noEndpoint")}</div>` : ""}
+      <div class="status" id="recoverMsg" style="display:none"></div>
+    </div>
+    ${CFG.contact ? `<p class="note">${T("contact")}${esc(CFG.contact)}</p>` : ""}`;
+  bindLang(screenWelcome);
+  $("consent").onchange = () => { FORM.consent = $("consent").checked; $("toForm").disabled = !FORM.consent; };
+  $("toForm").onclick = () => { unlockAudio(); loadAll(); screenForm(); window.scrollTo(0, 0); };
+  if (S.recoveredN) { $("recoverMsg").style.display = "block"; $("recoverMsg").textContent = T("recovered")(S.recoveredN); }
+}
+function screenForm() {
+  const L = TX[S.lang];
+  const g = L.groups.map((lab, i) => [JA_GROUPS[i], lab]), lv = L.levels.map((lab, i) => [JA_LEVELS[i], lab]);
+  const R = `<span style="color:var(--ng)">${L.req}</span>`;
+  $("setup").innerHTML = `${langBar()}<h1>${L.regTitle}</h1><p class="note">${L.regNote}　${L.required}</p>
+    <div class="card">
+      <label class="f">${L.group} ${R}</label><select id="f_group"><option value="">${L.choose}</option>${opts(g, FORM.group)}</select>
+      <label class="f">${L.level} ${R}</label><select id="f_level"><option value="">${L.choose}</option>${opts(lv, FORM.level)}</select>
+      <div class="two"><div><label class="f">${L.months}</label><input type="number" inputmode="numeric" min="0" id="f_months" value="${esc(FORM.months)}"></div>
+        <div><label class="f">${L.stay}</label><input type="number" inputmode="numeric" min="0" id="f_stay" value="${esc(FORM.stay)}"></div></div>
+      <div class="two"><div><label class="f">${L.age} ${R}</label><input type="number" inputmode="numeric" min="10" max="99" id="f_age" value="${esc(FORM.age)}"></div>
+        <div><label class="f">${L.gender}</label><select id="f_gender">${opts(L.genders, FORM.gender)}</select></div></div>
+      <div class="two"><div><label class="f">${L.l1} ${R}</label><input type="text" id="f_l1" value="${esc(FORM.l1)}" placeholder="${S.lang === "th" ? "เช่น ญี่ปุ่น" : "例：日本語"}"></div>
+        <div><label class="f">${L.region}</label><input type="text" id="f_region" value="${esc(FORM.region)}"></div></div>
+      <label class="f">${L.other}</label><input type="text" id="f_other" value="${esc(FORM.other)}">
+      <label class="f">${L.hearing}</label><select id="f_hearing">${opts(L.hearings, FORM.hearing)}</select>
+      <label class="f">${L.device} ${R}</label><select id="f_device">${opts(L.devices, FORM.device)}</select>
+      <label class="f">${L.output} ${R}</label><select id="f_output"><option value="">${L.choose}</option>${opts(L.outputs, FORM.output)}</select>
+      <label class="f">${L.pid}</label><input type="text" id="f_id" autocomplete="off" autocapitalize="characters" placeholder="${L.pidPh}" value="${esc(FORM.id)}">
+      <div class="status err" id="formErr" style="display:none"></div>
+      <div class="bar" id="loadBar" style="display:none"><div></div></div>
+      <button class="wide" id="toExp">${L.start}</button>
+    </div>`;
+  bindLang(() => { readForm(); screenForm(); });
+  $("toExp").onclick = startFromForm;
+}
+function readForm() {
+  const v = (id) => ($(id) ? nfc($(id).value) : "");
+  Object.assign(FORM, { group: v("f_group"), level: v("f_level"), months: v("f_months"), stay: v("f_stay"), age: v("f_age"), gender: v("f_gender"),
+    l1: v("f_l1"), region: v("f_region"), other: v("f_other"), hearing: v("f_hearing"), device: v("f_device"), output: v("f_output"),
+    id: v("f_id").replace(/\s+/g, "").toUpperCase().replace(/[^A-Z0-9_\-]/g, "") });
+}
+async function startFromForm() {
+  readForm();
+  const err = $("formErr");
+  if (!FORM.group || !FORM.level || !FORM.age || !FORM.l1 || !FORM.device || !FORM.output) { err.style.display = "block"; err.textContent = T("needReq"); return; }
+  err.style.display = "none";
+  const btn = $("toExp"); btn.disabled = true;
+  await unlockAudio();
+  // wake lock: keep the phone screen on during the experiment (where supported)
+  try { if (navigator.wakeLock) S.wake = await navigator.wakeLock.request("screen"); } catch (e) {}
+  const bar = $("loadBar"); bar.style.display = "block";
+  btn.textContent = T("loading");
+  try { await loadAll((d, n) => { bar.firstChild.style.width = (100 * d / n) + "%"; }); }
+  catch (e) { err.style.display = "block"; err.textContent = T("loadFail") + "\n(" + e.message + ")"; btn.disabled = false; btn.textContent = T("start"); S.loadP = null; return; }
+  btn.textContent = T("registering");
+  S.sessionId = "S" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  let id = FORM.id;
+  try { const got = await register({ ...FORM, lang: S.lang, user_agent: navigator.userAgent, demo: S.demo ? 1 : 0 }); if (got) id = got; } catch (e) {}
+  if (!id) id = "WX" + String(Math.floor(Math.random() * 9000) + 1000);   // offline / no server: random number (parity = random order)
+  // settings (= offline defaults, from config.js)
+  S.settings = { order: CFG.order, keys: CFG.keys, identReps: Math.max(1, +CFG.identReps || 1), axReps: Math.max(1, +CFG.axReps || 1),
+    isi: +CFG.isi || 0, iti: +CFG.iti || 0, timeout: +CFG.timeout || 0, practice: +CFG.practice || 0, breakEvery: +CFG.breakEvery || 0,
+    noRepeat: !!CFG.noRepeat, axCond: "isol", identTalkers: CFG.identTalkers, axCombos: String(CFG.axCombos) };
+  const cb = resolveCounterbalance(id, S.settings.order, S.settings.keys);
+  S.settings.order = cb.order; S.settings.keys = cb.keys; S.settings.cbGroup = cb.group;
+  S.participant = { id, group: FORM.group, level: FORM.level, months: FORM.months, stay: FORM.stay, age: FORM.age, gender: FORM.gender,
+    l1: FORM.l1, region: FORM.region, other: FORM.other, hearing: FORM.hearing, note: "", device: FORM.device, output: FORM.output };
+  S.results = []; S.sent = 0; S.aborted = false; S.finished = false; S.sessionStart = nowStamp(); TALKER_PLAN = null; S.trialOverall = 0; S.taskPosition = 0;
+  $("setup").style.display = "none"; $("exp").style.display = "flex"; $("abortBtn").textContent = T("abort");
+  window.scrollTo(0, 0);
+  runExperiment();
+}
+$("abortBtn").onclick = () => { if (!confirm(T("abortQ"))) return; S.aborted = true; keyHandler = null; finish(); };
+
+/* ---------- start-up: language, resend unsent data from an earlier visit ---------- */
+S.lang = QS.get("lang") === "th" || (!QS.get("lang") && /^th/i.test(navigator.language || "")) ? "th" : "ja";
+document.documentElement.lang = S.lang;
+(async function resend() {
+  if (!CFG.endpoint) return;
+  const keys = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(STORE)) keys.push(k); } } catch (e) { return; }
+  let n = 0;
+  for (const k of keys) {
+    try { const o = JSON.parse(localStorage.getItem(k) || "null"); if (!o || !o.rows) continue;
+      if (o.sent < o.rows.length) { await post({ action: "append", session_id: o.sid, participant_id: o.pid, cols: COLS, rows: o.rows.slice(o.sent) }); n += o.rows.length - o.sent; }
+      localStorage.removeItem(k); } catch (e) {}
+  }
+  if (n) { S.recoveredN = n; const m = $("recoverMsg"); if (m) { m.style.display = "block"; m.textContent = T("recovered")(n); } }
+})();
+screenWelcome();
+
+/* Stimulus list used only when stimuli.csv cannot be read in demo mode (?demo=1) = copy of 知覚実験プログラム/stimuli.csv */
+const EMBED_CSV = `item,talker,take,position,file,target_onset_ms,pair_id,place,aspiration,vowel,coda,tone,word,ipa,symbol,meaning,type,task,fallback_file
+M01,T1,1,単独,M01_isol_T1.wav,,P01,両唇,有声,aː,開音節,低声,บ่า,/bàː/,bàa,肩,target,both,
+M01,T1,2,単独,M01_isol_T1_r2.wav,,P01,両唇,有声,aː,開音節,低声,บ่า,/bàː/,bàa,肩,target,both,
+M02,T1,1,単独,M02_isol_T1.wav,,P01,両唇,無気,aː,開音節,低声,ป่า,/pàː/,pàa,森,target,both,
+M02,T1,2,単独,M02_isol_T1_r2.wav,,P01,両唇,無気,aː,開音節,低声,ป่า,/pàː/,pàa,森,target,both,
+M03,T1,1,単独,M03_isol_T1.wav,,P01,両唇,有気,aː,開音節,低声,ผ่า,/pʰàː/,phàa,割る,target,both,
+M03,T1,2,単独,M03_isol_T1_r2.wav,,P01,両唇,有気,aː,開音節,低声,ผ่า,/pʰàː/,phàa,割る,target,both,
+M04,T1,1,単独,M04_isol_T1.wav,,P02,両唇,有声,aː,開音節,下声,บ้า,/bâː/,bâa,狂った,target,both,
+M04,T1,2,単独,M04_isol_T1_r2.wav,,P02,両唇,有声,aː,開音節,下声,บ้า,/bâː/,bâa,狂った,target,both,
+M05,T1,1,単独,M05_isol_T1.wav,,P02,両唇,無気,aː,開音節,下声,ป้า,/pâː/,pâa,伯母,target,both,
+M05,T1,2,単独,M05_isol_T1_r2.wav,,P02,両唇,無気,aː,開音節,下声,ป้า,/pâː/,pâa,伯母,target,both,
+M06,T1,1,単独,M06_isol_T1.wav,,P02,両唇,有気,aː,開音節,下声,ผ้า,/pʰâː/,phâa,布,target,both,
+M06,T1,2,単独,M06_isol_T1_r2.wav,,P02,両唇,有気,aː,開音節,下声,ผ้า,/pʰâː/,phâa,布,target,both,
+M07,T1,1,単独,M07_isol_T1.wav,,P03,両唇,有声,aː,鼻音 /n/,平声,บาน,/baːn/,baan,咲く,target,both,
+M07,T1,2,単独,M07_isol_T1_r2.wav,,P03,両唇,有声,aː,鼻音 /n/,平声,บาน,/baːn/,baan,咲く,target,both,
+M08,T1,1,単独,M08_isol_T1.wav,,P03,両唇,無気,aː,鼻音 /n/,平声,ปาน,/paːn/,paan,あざ,target,both,
+M08,T1,2,単独,M08_isol_T1_r2.wav,,P03,両唇,無気,aː,鼻音 /n/,平声,ปาน,/paːn/,paan,あざ,target,both,
+M09,T1,1,単独,M09_isol_T1.wav,,P03,両唇,有気,aː,鼻音 /n/,平声,พาน,/pʰaːn/,phaan,脚付きの盆,target,both,
+M09,T1,2,単独,M09_isol_T1_r2.wav,,P03,両唇,有気,aː,鼻音 /n/,平声,พาน,/pʰaːn/,phaan,脚付きの盆,target,both,
+M10,T1,1,単独,M10_isol_T1.wav,,P04,両唇,有声,i,閉鎖音 /t/,低声,บิด,/bìt/,bìt,ねじる,target,both,
+M10,T1,2,単独,M10_isol_T1_r2.wav,,P04,両唇,有声,i,閉鎖音 /t/,低声,บิด,/bìt/,bìt,ねじる,target,both,
+M11,T1,1,単独,M11_isol_T1.wav,,P04,両唇,無気,i,閉鎖音 /t/,低声,ปิด,/pìt/,pìt,閉める,target,both,
+M11,T1,2,単独,M11_isol_T1_r2.wav,,P04,両唇,無気,i,閉鎖音 /t/,低声,ปิด,/pìt/,pìt,閉める,target,both,
+M12,T1,1,単独,M12_isol_T1.wav,,P04,両唇,有気,i,閉鎖音 /t/,低声,ผิด,/pʰìt/,phìt,間違う,target,both,
+M12,T1,2,単独,M12_isol_T1_r2.wav,,P04,両唇,有気,i,閉鎖音 /t/,低声,ผิด,/pʰìt/,phìt,間違う,target,both,
+M13,T1,1,単独,M13_isol_T1.wav,,P05,歯茎,有声,iː,開音節,平声,ดี,/diː/,dii,良い,target,both,
+M13,T1,2,単独,M13_isol_T1_r2.wav,,P05,歯茎,有声,iː,開音節,平声,ดี,/diː/,dii,良い,target,both,
+M14,T1,1,単独,M14_isol_T1.wav,,P05,歯茎,無気,iː,開音節,平声,ตี,/tiː/,tii,叩く,target,both,
+M14,T1,2,単独,M14_isol_T1_r2.wav,,P05,歯茎,無気,iː,開音節,平声,ตี,/tiː/,tii,叩く,target,both,
+M15,T1,1,単独,M15_isol_T1.wav,,P05,歯茎,有気,iː,開音節,平声,ที,/tʰiː/,thii,回・度,target,both,
+M15,T1,2,単独,M15_isol_T1_r2.wav,,P05,歯茎,有気,iː,開音節,平声,ที,/tʰiː/,thii,回・度,target,both,
+M16,T1,1,単独,M16_isol_T1.wav,,P06,歯茎,有声,ɔː,鼻音 /ŋ/,平声,ดอง,/dɔːŋ/,dɔɔŋ,漬ける,target,both,
+M16,T1,2,単独,M16_isol_T1_r3.wav,,P06,歯茎,有声,ɔː,鼻音 /ŋ/,平声,ดอง,/dɔːŋ/,dɔɔŋ,漬ける,target,both,M16_isol_T1_r4.wav
+M17,T1,1,単独,M17_isol_T1.wav,,P06,歯茎,無気,ɔː,鼻音 /ŋ/,平声,ตอง,/tɔːŋ/,tɔɔŋ,バナナの葉,target,both,
+M17,T1,2,単独,M17_isol_T1_r2.wav,,P06,歯茎,無気,ɔː,鼻音 /ŋ/,平声,ตอง,/tɔːŋ/,tɔɔŋ,バナナの葉,target,both,
+M18,T1,1,単独,M18_isol_T1.wav,,P06,歯茎,有気,ɔː,鼻音 /ŋ/,平声,ทอง,/tʰɔːŋ/,thɔɔŋ,金,target,both,
+M18,T1,2,単独,M18_isol_T1_r2.wav,,P06,歯茎,有気,ɔː,鼻音 /ŋ/,平声,ทอง,/tʰɔːŋ/,thɔɔŋ,金,target,both,
+M19,T1,1,単独,M19_isol_T1.wav,,P07,歯茎,有声,o,閉鎖音 /k/,低声,ดก,/dòk/,dòk,（実が）たくさんなる,target,both,
+M19,T1,2,単独,M19_isol_T1_r2.wav,,P07,歯茎,有声,o,閉鎖音 /k/,低声,ดก,/dòk/,dòk,（実が）たくさんなる,target,both,
+M20,T1,1,単独,M20_isol_T1.wav,,P07,歯茎,無気,o,閉鎖音 /k/,低声,ตก,/tòk/,tòk,落ちる,target,both,
+M20,T1,2,単独,M20_isol_T1_r2.wav,,P07,歯茎,無気,o,閉鎖音 /k/,低声,ตก,/tòk/,tòk,落ちる,target,both,
+M21,T1,1,単独,M21_isol_T1.wav,,P07,歯茎,有気,o,閉鎖音 /k/,低声,ถก,/tʰòk/,thòk,まくり上げる・議論する,target,both,
+M21,T1,2,単独,M21_isol_T1_r2.wav,,P07,歯茎,有気,o,閉鎖音 /k/,低声,ถก,/tʰòk/,thòk,まくり上げる・議論する,target,both,
+M22,T1,1,単独,M22_isol_T1.wav,,P08,歯茎,有声,a,閉鎖音 /t/,低声,ดัด,/dàt/,dàt,曲げる・矯正する,target,both,
+M22,T1,2,単独,M22_isol_T1_r2.wav,,P08,歯茎,有声,a,閉鎖音 /t/,低声,ดัด,/dàt/,dàt,曲げる・矯正する,target,both,
+M23,T1,1,単独,M23_isol_T1.wav,,P08,歯茎,無気,a,閉鎖音 /t/,低声,ตัด,/tàt/,tàt,切る,target,both,
+M23,T1,2,単独,M23_isol_T1_r2.wav,,P08,歯茎,無気,a,閉鎖音 /t/,低声,ตัด,/tàt/,tàt,切る,target,both,
+M24,T1,1,単独,M24_isol_T1.wav,,P08,歯茎,有気,a,閉鎖音 /t/,低声,ถัด,/tʰàt/,thàt,次の,target,both,
+M24,T1,2,単独,M24_isol_T1_r2.wav,,P08,歯茎,有気,a,閉鎖音 /t/,低声,ถัด,/tʰàt/,thàt,次の,target,both,
+M25,T1,1,単独,M25_isol_T1.wav,,P09,軟口蓋,無気,aː,開音節,平声,กา,/kaː/,kaa,カラス,target,both,
+M25,T1,2,単独,M25_isol_T1_r2.wav,,P09,軟口蓋,無気,aː,開音節,平声,กา,/kaː/,kaa,カラス,target,both,
+M26,T1,1,単独,M26_isol_T1.wav,,P09,軟口蓋,有気,aː,開音節,平声,คา,/kʰaː/,khaa,引っかかる,target,both,
+M26,T1,2,単独,M26_isol_T1_r2.wav,,P09,軟口蓋,有気,aː,開音節,平声,คา,/kʰaː/,khaa,引っかかる,target,both,
+M27,T1,1,単独,M27_isol_T1.wav,,P10,軟口蓋,無気,aː,鼻音 /ŋ/,平声,กาง,/kaːŋ/,kaaŋ,広げる,target,both,
+M27,T1,2,単独,M27_isol_T1_r2.wav,,P10,軟口蓋,無気,aː,鼻音 /ŋ/,平声,กาง,/kaːŋ/,kaaŋ,広げる,target,both,
+M28,T1,1,単独,M28_isol_T1.wav,,P10,軟口蓋,有気,aː,鼻音 /ŋ/,平声,คาง,/kʰaːŋ/,khaaŋ,あご,target,both,
+M28,T1,2,単独,M28_isol_T1_r2.wav,,P10,軟口蓋,有気,aː,鼻音 /ŋ/,平声,คาง,/kʰaːŋ/,khaaŋ,あご,target,both,
+M29,T1,1,単独,M29_isol_T1.wav,,P11,軟口蓋,無気,ɤː,半母音 /j/,平声,เกย,/kɤːj/,kəəy,乗り上げる,target,both,
+M29,T1,2,単独,M29_isol_T1_r2.wav,,P11,軟口蓋,無気,ɤː,半母音 /j/,平声,เกย,/kɤːj/,kəəy,乗り上げる,target,both,
+M30,T1,1,単独,M30_isol_T1.wav,,P11,軟口蓋,有気,ɤː,半母音 /j/,平声,เคย,/kʰɤːj/,khəəy,〜したことがある,target,both,
+M30,T1,2,単独,M30_isol_T1_r2.wav,,P11,軟口蓋,有気,ɤː,半母音 /j/,平声,เคย,/kʰɤːj/,khəəy,〜したことがある,target,both,
+M31,T1,1,単独,M31_isol_T1.wav,,P12,軟口蓋,無気,a,半母音 /j/,低声,ไก่,/kàj/,kày,鶏,target,both,
+M31,T1,2,単独,M31_isol_T1_r2.wav,,P12,軟口蓋,無気,a,半母音 /j/,低声,ไก่,/kàj/,kày,鶏,target,both,
+M32,T1,1,単独,M32_isol_T1.wav,,P12,軟口蓋,有気,a,半母音 /j/,低声,ไข่,/kʰàj/,khày,卵,target,both,
+M32,T1,2,単独,M32_isol_T1_r2.wav,,P12,軟口蓋,有気,a,半母音 /j/,低声,ไข่,/kʰàj/,khày,卵,target,both,
+M33,T1,1,単独,M33_isol_T1.wav,,P13,軟口蓋,無気,a,閉鎖音 /t/,低声,กัด,/kàt/,kàt,噛む,target,both,
+M33,T1,2,単独,M33_isol_T1_r2.wav,,P13,軟口蓋,無気,a,閉鎖音 /t/,低声,กัด,/kàt/,kàt,噛む,target,both,
+M34,T1,1,単独,M34_isol_T1.wav,,P13,軟口蓋,有気,a,閉鎖音 /t/,低声,ขัด,/kʰàt/,khàt,こする・磨く,target,both,
+M34,T1,2,単独,M34_isol_T1_r2.wav,,P13,軟口蓋,有気,a,閉鎖音 /t/,低声,ขัด,/kʰàt/,khàt,こする・磨く,target,both,
+M35,T1,1,単独,M35_isol_T1.wav,,P14,軟口蓋,無気,o,閉鎖音 /p/,低声,กบ,/kòp/,kòp,カエル,target,both,
+M35,T1,2,単独,M35_isol_T1_r2.wav,,P14,軟口蓋,無気,o,閉鎖音 /p/,低声,กบ,/kòp/,kòp,カエル,target,both,
+M36,T1,1,単独,M36_isol_T1.wav,,P14,軟口蓋,有気,o,閉鎖音 /p/,低声,ขบ,/kʰòp/,khòp,噛み割る,target,both,
+M36,T1,2,単独,M36_isol_T1_r2.wav,,P14,軟口蓋,有気,o,閉鎖音 /p/,低声,ขบ,/kʰòp/,khòp,噛み割る,target,both,
+F01,T1,1,単独,F01_isol_T1.wav,,FP1,,,,,,มา,/maː/,maa,来る,practice,ax,
+F01,T1,2,単独,F01_isol_T1_r2.wav,,FP1,,,,,,มา,/maː/,maa,来る,practice,ax,
+F02,T1,1,単独,F02_isol_T1.wav,,FP1,,,,,,นา,/naː/,naa,田んぼ,practice,ax,
+F02,T1,2,単独,F02_isol_T1_r2.wav,,FP1,,,,,,นา,/naː/,naa,田んぼ,practice,ax,
+F03,T1,1,単独,F03_isol_T1.wav,,FP2,,,,,,ลา,/laː/,laa,ロバ・別れる,practice,ax,
+F03,T1,2,単独,F03_isol_T1_r2.wav,,FP2,,,,,,ลา,/laː/,laa,ロバ・別れる,practice,ax,
+F04,T1,1,単独,F04_isol_T1.wav,,FP2,,,,,,ยา,/jaː/,yaa,薬,practice,ax,
+F04,T1,2,単独,F04_isol_T1_r2.wav,,FP2,,,,,,ยา,/jaː/,yaa,薬,practice,ax,
+F05,T1,1,単独,F05_isol_T1.wav,,FP3,,,,,,วัน,/wan/,wan,日,practice,ax,
+F05,T1,2,単独,F05_isol_T1_r2.wav,,FP3,,,,,,วัน,/wan/,wan,日,practice,ax,
+F06,T1,1,単独,F06_isol_T1.wav,,FP3,,,,,,งาน,/ŋaːn/,ŋaan,仕事,practice,ax,
+F06,T1,2,単独,F06_isol_T1_r2.wav,,FP3,,,,,,งาน,/ŋaːn/,ŋaan,仕事,practice,ax,
+F07,T1,1,単独,F07_isol_T1.wav,,FP4,,,,,,ฟัน,/fan/,fan,歯,practice,ax,
+F07,T1,2,単独,F07_isol_T1_r2.wav,,FP4,,,,,,ฟัน,/fan/,fan,歯,practice,ax,
+F08,T1,1,単独,F08_isol_T1.wav,,FP4,,,,,,ไฟ,/faj/,fay,火,practice,ax,
+F08,T1,2,単独,F08_isol_T1_r2.wav,,FP4,,,,,,ไฟ,/faj/,fay,火,practice,ax,
+X01,T1,1,単独,X01_isol_T1.wav,,XP01,両唇,無気,a,半母音 /j/,平声,ไป,/paj/,pay,ไป（行く）,practice,ident,
+X01,T1,2,単独,X01_isol_T1_r2.wav,,XP01,両唇,無気,a,半母音 /j/,平声,ไป,/paj/,pay,ไป（行く）,practice,ident,
+X02,T1,1,単独,X02_isol_T1.wav,,XP02,軟口蓋,無気,i,鼻音 /n/,平声,กิน,/kin/,kin,食べる,practice,ident,
+X02,T1,2,単独,X02_isol_T1_r2.wav,,XP02,軟口蓋,無気,i,鼻音 /n/,平声,กิน,/kin/,kin,食べる,practice,ident,
+X03,T1,1,単独,X03_isol_T1.wav,,XP03,歯茎,無気,aː,開音節,平声,ตา,/taː/,taa,目,practice,ident,
+X03,T1,2,単独,X03_isol_T1_r2.wav,,XP03,歯茎,無気,aː,開音節,平声,ตา,/taː/,taa,目,practice,ident,
+X04,T1,1,単独,X04_isol_T1.wav,,XP04,両唇,有気,ɔː,開音節,平声,พอ,/pʰɔː/,phɔɔ,十分,practice,ident,
+X04,T1,2,単独,X04_isol_T1_r2.wav,,XP04,両唇,有気,ɔː,開音節,平声,พอ,/pʰɔː/,phɔɔ,十分,practice,ident,
+X05,T1,1,単独,X05_isol_T1.wav,,XP05,歯茎,有気,aː,鼻音 /ŋ/,平声,ทาง,/tʰaːŋ/,thaaŋ,道,practice,ident,
+X05,T1,2,単独,X05_isol_T1_r2.wav,,XP05,歯茎,有気,aː,鼻音 /ŋ/,平声,ทาง,/tʰaːŋ/,thaaŋ,道,practice,ident,
+X06,T1,1,単独,X06_isol_T1.wav,,XP06,軟口蓋,有気,o,鼻音 /n/,平声,คน,/kʰon/,khon,人,practice,ident,
+X06,T1,2,単独,X06_isol_T1_r2.wav,,XP06,軟口蓋,有気,o,鼻音 /n/,平声,คน,/kʰon/,khon,人,practice,ident,
+X07,T1,1,単独,X07_isol_T1.wav,,XP07,両唇,有声,i,鼻音 /n/,平声,บิน,/bin/,bin,飛ぶ,practice,ident,
+X07,T1,2,単独,X07_isol_T1_r2.wav,,XP07,両唇,有声,i,鼻音 /n/,平声,บิน,/bin/,bin,飛ぶ,practice,ident,
+X08,T1,1,単独,X08_isol_T1.wav,,XP08,歯茎,有声,uː,開音節,平声,ดู,/duː/,duu,見る,exclude,ident,
+X08,T1,2,単独,X08_isol_T1_r2.wav,,XP08,歯茎,有声,uː,開音節,平声,ดู,/duː/,duu,見る,practice,ident,`;
+</script>
+</body>
+</html>
