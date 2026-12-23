@@ -71,7 +71,7 @@
   .badge { background: #fbf6e6; border-radius: 8px; padding: 6px 10px; font-size: 14px; }
   @media (max-height: 560px) { .recbtn { width: 80px; height: 80px; } .recbtn i { width: 42px; height: 42px; } #word { font-size: 44px; } #sub { font-size: 24px; } }
 </style>
-<script src="config.js"></script>
+<script src="config.js?v=20261223c"></script>
 </head>
 <body>
 <div class="wrap" id="setup"></div>
@@ -112,7 +112,7 @@ const TX = {
 <li>録音の一部を、タイ語母語話者の判定者に聞いてもらうことがあります。</li>
 <li>データは、卒業論文とそれにもとづく研究発表・論文にのみ使います。</li>${d ? `<li><b>${d}</b>までは同意を撤回できます。最後に表示される番号をお知らせください。</li>` : ""}</ul>`,
     date: (y, m, d) => `${y}年${m}月${d}日`,
-    consentLink: "研究説明書を読む", consent: "上の説明を読んで理解し、録音と研究への参加に同意します。",
+    consentLink: "研究説明書を読む", consent: "研究説明書と上の説明を読んで理解し、録音と研究への参加に同意します。",
     play: "研究発表で、私の録音の一部を再生したり、波形などの図を載せたりすること（氏名は出しません。任意）",
     yes: "同意する", no: "同意しない", contact: "問い合わせ先",
     next: "次へ", start: "録音を始める", choose: "（選んでください）", need: "＊の項目を入力してください。", needPlay: "任意項目の「同意する／同意しない」を選んでください。",
@@ -173,7 +173,7 @@ const TX = {
 <li>อาจให้เจ้าของภาษาไทยฟังเสียงบางส่วนเพื่อประเมิน</li>
 <li>ใช้ข้อมูลเฉพาะในวิทยานิพนธ์ปริญญาตรี และการนำเสนอหรือบทความที่ต่อยอดจากวิทยานิพนธ์นี้เท่านั้น</li>${d ? `<li>ถอนความยินยอมได้ถึง<b>วันที่ ${d}</b> โดยแจ้งรหัสที่แสดงตอนจบ</li>` : ""}</ul>`,
     date: (y, m, d) => `${d}/${m}/${y}`,
-    consentLink: "อ่านเอกสารชี้แจงการวิจัย", consent: "ฉันได้อ่านและเข้าใจคำอธิบายข้างต้น และยินยอมให้อัดเสียงและเข้าร่วมการวิจัย",
+    consentLink: "อ่านเอกสารชี้แจงการวิจัย", consent: "ฉันได้อ่านและเข้าใจเอกสารชี้แจงการวิจัยและคำอธิบายข้างต้น และยินยอมให้อัดเสียงและเข้าร่วมการวิจัย",
     play: "การเปิดเสียงบางส่วนของฉัน หรือแสดงภาพคลื่นเสียง ในการนำเสนองานวิจัย (ไม่เปิดเผยชื่อ เลือกได้ตามสมัครใจ)",
     yes: "ยินยอม", no: "ไม่ยินยอม", contact: "ติดต่อ",
     next: "ถัดไป", start: "เริ่มอัดเสียง", choose: "(กรุณาเลือก)", need: "กรุณากรอกข้อที่มี ＊", needPlay: "กรุณาเลือก “ยินยอม” หรือ “ไม่ยินยอม” ในข้อที่เลือกได้ตามสมัครใจ",
@@ -416,7 +416,7 @@ function welcome() {
   page(`${INAPP ? `<div class="status warn">${T("inapp")}</div>${LINE ? `<a href="${esc(ext.href)}"><button class="wide">${T("openExt")}</button></a>` : ""}<button class="secondary wide" id="copy">${T("copy")}</button>` : ""}
     ${saved ? `<div class="card"><b>${T("resumeT")}</b><p class="note">${esc(T("resumeN")(saved.id, saved.idx, saved.list.length))}</p><button class="wide" id="res">${T("resume")}</button><button class="secondary wide" id="rst">${T("restart")}</button></div>` : `
     <div class="card">${T("intro")()}</div>
-    <h2>${T("consentH")}</h2><div class="card">${T("consentTxt")(dl)}${CFG.consentUrl ? `<p><a href="${esc(CFG.consentUrl)}" target="_blank" rel="noopener">${T("consentLink")}</a></p>` : ""}${CFG.contact ? `<p class="note">${T("contact")}：${esc(CFG.contact)}</p>` : ""}
+    <h2>${T("consentH")}</h2><div class="card">${T("consentTxt")(dl)}${CFG.consentUrl ? `<p><a href="${esc(CFG.consentUrl + (CFG.consentUrl.includes("?") ? "&" : "?") + "lang=" + S.lang)}" target="_blank" rel="noopener">${T("consentLink")}</a></p>` : ""}${CFG.contact ? `<p class="note">${T("contact")}：${esc(CFG.contact)}</p>` : ""}
     <label class="check"><input type="checkbox" id="agree" ${FORM.agree ? "checked" : ""}><span>${T("consent")}</span></label></div>
     <div class="card"><span style="font-size:15px">${T("play")}</span>
     <label class="check"><input type="radio" name="pl" value="yes" ${FORM.play === "yes" ? "checked" : ""}><span>${T("yes")}</span></label>

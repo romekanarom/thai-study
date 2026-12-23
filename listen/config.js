@@ -13,7 +13,7 @@ window.EXP_CONFIG = {
 
   // 研究説明書（PDF など）へのリンク。空なら画面内の説明だけ表示
   // ลิงก์เอกสารชี้แจงการวิจัย (เช่น PDF ใน Google Drive) — เว้นว่างได้
-  consentUrl: "",
+  consentUrl: "https://sugawarome.github.io/thai-study/info/",
   contact: "",          // 問い合わせ先（例：メールアドレス）／ ช่องทางติดต่อผู้วิจัย
 
   // 実験の設定（オフライン版の既定値と同じ）／ ค่าการทดลอง (เหมือนเวอร์ชันออฟไลน์)

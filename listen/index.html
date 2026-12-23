@@ -77,7 +77,7 @@
   @media (min-width: 700px) { .choices { gap: 24px; } .choice { min-height: 150px; } }
   .replay { margin-top: 20px; }
 </style>
-<script src="config.js?v=20261223b"></script>
+<script src="config.js?v=20261223c"></script>
 </head>
 <body>
 <div class="wrap" id="setup"></div>
@@ -939,7 +939,7 @@ let FORM = { id: nfc(QS.get("id") || "").toUpperCase(), group: "", level: "", mo
 function screenWelcome() {
   $("setup").innerHTML = `${langBar()}<h1>${T("title")}</h1><p class="note">${T("sub")}</p>
     <div class="card">${T("intro")}
-      ${CFG.consentUrl ? `<p><a href="${esc(CFG.consentUrl)}" target="_blank" rel="noopener">${T("consentLink")}</a></p>` : ""}
+      ${CFG.consentUrl ? `<p><a href="${esc(CFG.consentUrl + (CFG.consentUrl.includes("?") ? "&" : "?") + "lang=" + S.lang)}" target="_blank" rel="noopener">${T("consentLink")}</a></p>` : ""}
       <label class="check"><input type="checkbox" id="consent" ${FORM.consent ? "checked" : ""}><span>${T("consent")}</span></label>
       <button class="wide" id="toForm" ${FORM.consent ? "" : "disabled"}>${T("next")}</button>
       ${S.demo ? `<div class="status">${T("demo")}</div>` : ""}${!CFG.endpoint ? `<div class="status">${T("noEndpoint")}</div>` : ""}
