@@ -15,6 +15,6 @@ window.REC_CONFIG = {
   reps: 2,                           // 各語の回数 ／ จำนวนรอบ
   fillers: true,                     // F01〜F08
   practice: 3,                       // 練習の語数 ／ จำนวนคำฝึก
-  japanese: "auto",                  // 日本語36語："auto"＝タイ語母語話者以外 / "on" / "off"
+  japanese: "auto",                  // 日本語15語："auto"＝タイ語母語話者以外 / "on" / "off"
   breakEvery: 40,                    // 休憩の間隔 ／ พักทุกกี่คำ
 };
