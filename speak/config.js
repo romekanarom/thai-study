@@ -7,7 +7,7 @@ window.REC_CONFIG = {
   // URL ของ Web App จาก Apps Script — ถ้าเว้นว่าง เสียงจะไม่ถูกส่ง (ใช้ทดสอบเท่านั้น)
   endpoint: "https://script.google.com/macros/s/AKfycbzuONLusX49Iw5wZs7NVmPMBxommRfMUNp0x5_yNZdm86qhSd42Y03ixz7lkP42546T/exec",
 
-  consentUrl: "https://sugawarome.github.io/thai-study/info/",                    // 研究説明書（PDF）へのリンク ／ ลิงก์เอกสารชี้แจงการวิจัย
+  consentUrl: "../info/",                    // 研究説明書（PDF）へのリンク ／ ลิงก์เอกสารชี้แจงการวิจัย
   contact: "",                       // 問い合わせ先 ／ ช่องทางติดต่อผู้วิจัย (ทุกคนที่มีลิงก์จะเห็น)
   withdrawDeadline: "2026-12-31",    // 同意撤回の期限（YYYY-MM-DD）／ วันสุดท้ายที่ถอนตัวได้ (ต้องตรงกับใบยินยอม)
 
