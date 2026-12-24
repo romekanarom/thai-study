@@ -71,7 +71,7 @@
   .badge { background: #fbf6e6; border-radius: 8px; padding: 6px 10px; font-size: 14px; }
   @media (max-height: 560px) { .recbtn { width: 80px; height: 80px; } .recbtn i { width: 42px; height: 42px; } #word { font-size: 44px; } #sub { font-size: 24px; } }
 </style>
-<script src="config.js?v=20261223f"></script>
+<script src="config.js?v=20261224a"></script>
 </head>
 <body>
 <div class="wrap" id="setup"></div>
@@ -83,12 +83,17 @@
 <script>
 "use strict";
 const WORDS = [{"id": "M01", "thai": "บ่า", "symbol": "bàa", "asp": "有声", "place": "両唇", "type": "target", "pair": "P01"}, {"id": "M02", "thai": "ป่า", "symbol": "pàa", "asp": "無気", "place": "両唇", "type": "target", "pair": "P01"}, {"id": "M03", "thai": "ผ่า", "symbol": "phàa", "asp": "有気", "place": "両唇", "type": "target", "pair": "P01"}, {"id": "M04", "thai": "บ้า", "symbol": "bâa", "asp": "有声", "place": "両唇", "type": "target", "pair": "P02"}, {"id": "M05", "thai": "ป้า", "symbol": "pâa", "asp": "無気", "place": "両唇", "type": "target", "pair": "P02"}, {"id": "M06", "thai": "ผ้า", "symbol": "phâa", "asp": "有気", "place": "両唇", "type": "target", "pair": "P02"}, {"id": "M07", "thai": "บาน", "symbol": "baan", "asp": "有声", "place": "両唇", "type": "target", "pair": "P03"}, {"id": "M08", "thai": "ปาน", "symbol": "paan", "asp": "無気", "place": "両唇", "type": "target", "pair": "P03"}, {"id": "M09", "thai": "พาน", "symbol": "phaan", "asp": "有気", "place": "両唇", "type": "target", "pair": "P03"}, {"id": "M10", "thai": "บิด", "symbol": "bìt", "asp": "有声", "place": "両唇", "type": "target", "pair": "P04"}, {"id": "M11", "thai": "ปิด", "symbol": "pìt", "asp": "無気", "place": "両唇", "type": "target", "pair": "P04"}, {"id": "M12", "thai": "ผิด", "symbol": "phìt", "asp": "有気", "place": "両唇", "type": "target", "pair": "P04"}, {"id": "M13", "thai": "ดี", "symbol": "dii", "asp": "有声", "place": "歯茎", "type": "target", "pair": "P05"}, {"id": "M14", "thai": "ตี", "symbol": "tii", "asp": "無気", "place": "歯茎", "type": "target", "pair": "P05"}, {"id": "M15", "thai": "ที", "symbol": "thii", "asp": "有気", "place": "歯茎", "type": "target", "pair": "P05"}, {"id": "M16", "thai": "ดอง", "symbol": "dɔɔŋ", "asp": "有声", "place": "歯茎", "type": "target", "pair": "P06"}, {"id": "M17", "thai": "ตอง", "symbol": "tɔɔŋ", "asp": "無気", "place": "歯茎", "type": "target", "pair": "P06"}, {"id": "M18", "thai": "ทอง", "symbol": "thɔɔŋ", "asp": "有気", "place": "歯茎", "type": "target", "pair": "P06"}, {"id": "M19", "thai": "ดก", "symbol": "dòk", "asp": "有声", "place": "歯茎", "type": "target", "pair": "P07"}, {"id": "M20", "thai": "ตก", "symbol": "tòk", "asp": "無気", "place": "歯茎", "type": "target", "pair": "P07"}, {"id": "M21", "thai": "ถก", "symbol": "thòk", "asp": "有気", "place": "歯茎", "type": "target", "pair": "P07"}, {"id": "M22", "thai": "ดัด", "symbol": "dàt", "asp": "有声", "place": "歯茎", "type": "target", "pair": "P08"}, {"id": "M23", "thai": "ตัด", "symbol": "tàt", "asp": "無気", "place": "歯茎", "type": "target", "pair": "P08"}, {"id": "M24", "thai": "ถัด", "symbol": "thàt", "asp": "有気", "place": "歯茎", "type": "target", "pair": "P08"}, {"id": "M25", "thai": "กา", "symbol": "kaa", "asp": "無気", "place": "軟口蓋", "type": "target", "pair": "P09"}, {"id": "M26", "thai": "คา", "symbol": "khaa", "asp": "有気", "place": "軟口蓋", "type": "target", "pair": "P09"}, {"id": "M27", "thai": "กาง", "symbol": "kaaŋ", "asp": "無気", "place": "軟口蓋", "type": "target", "pair": "P10"}, {"id": "M28", "thai": "คาง", "symbol": "khaaŋ", "asp": "有気", "place": "軟口蓋", "type": "target", "pair": "P10"}, {"id": "M29", "thai": "เกย", "symbol": "kəəy", "asp": "無気", "place": "軟口蓋", "type": "target", "pair": "P11"}, {"id": "M30", "thai": "เคย", "symbol": "khəəy", "asp": "有気", "place": "軟口蓋", "type": "target", "pair": "P11"}, {"id": "M31", "thai": "ไก่", "symbol": "kày", "asp": "無気", "place": "軟口蓋", "type": "target", "pair": "P12"}, {"id": "M32", "thai": "ไข่", "symbol": "khày", "asp": "有気", "place": "軟口蓋", "type": "target", "pair": "P12"}, {"id": "M33", "thai": "กัด", "symbol": "kàt", "asp": "無気", "place": "軟口蓋", "type": "target", "pair": "P13"}, {"id": "M34", "thai": "ขัด", "symbol": "khàt", "asp": "有気", "place": "軟口蓋", "type": "target", "pair": "P13"}, {"id": "M35", "thai": "กบ", "symbol": "kòp", "asp": "無気", "place": "軟口蓋", "type": "target", "pair": "P14"}, {"id": "M36", "thai": "ขบ", "symbol": "khòp", "asp": "有気", "place": "軟口蓋", "type": "target", "pair": "P14"}, {"id": "F01", "thai": "มา", "symbol": "maa", "asp": "", "place": "", "type": "filler", "pair": ""}, {"id": "F02", "thai": "นา", "symbol": "naa", "asp": "", "place": "", "type": "filler", "pair": ""}, {"id": "F03", "thai": "ลา", "symbol": "laa", "asp": "", "place": "", "type": "filler", "pair": ""}, {"id": "F04", "thai": "ยา", "symbol": "yaa", "asp": "", "place": "", "type": "filler", "pair": ""}, {"id": "F05", "thai": "วัน", "symbol": "wan", "asp": "", "place": "", "type": "filler", "pair": ""}, {"id": "F06", "thai": "งาน", "symbol": "ŋaan", "asp": "", "place": "", "type": "filler", "pair": ""}, {"id": "F07", "thai": "ฟัน", "symbol": "fan", "asp": "", "place": "", "type": "filler", "pair": ""}, {"id": "F08", "thai": "ไฟ", "symbol": "fay", "asp": "", "place": "", "type": "filler", "pair": ""}, {"id": "X01", "thai": "ไป", "symbol": "pay", "asp": "無気", "place": "両唇", "type": "practice", "pair": ""}, {"id": "X02", "thai": "กิน", "symbol": "kin", "asp": "無気", "place": "軟口蓋", "type": "practice", "pair": ""}, {"id": "X03", "thai": "ตา", "symbol": "taa", "asp": "無気", "place": "歯茎", "type": "practice", "pair": ""}, {"id": "X04", "thai": "พอ", "symbol": "phɔɔ", "asp": "有気", "place": "両唇", "type": "practice", "pair": ""}, {"id": "X05", "thai": "ทาง", "symbol": "thaaŋ", "asp": "有気", "place": "歯茎", "type": "practice", "pair": ""}, {"id": "X06", "thai": "คน", "symbol": "khon", "asp": "有気", "place": "軟口蓋", "type": "practice", "pair": ""}, {"id": "X07", "thai": "บิน", "symbol": "bin", "asp": "有声", "place": "両唇", "type": "practice", "pair": ""}, {"id": "X08", "thai": "ดู", "symbol": "duu", "asp": "有声", "place": "歯茎", "type": "practice", "pair": ""}, {"id": "D01", "thai": "ถูกปิด", "symbol": "thùuk pìt", "asp": "無気", "place": "両唇", "type": "aux", "pair": "D01"}, {"id": "D02", "thai": "ถูกผิด", "symbol": "thùuk phìt", "asp": "有気", "place": "両唇", "type": "aux", "pair": "D01"}, {"id": "D03", "thai": "ร้านปัก", "symbol": "ráan pàk", "asp": "無気", "place": "両唇", "type": "aux", "pair": "D02"}, {"id": "D04", "thai": "ร้านผัก", "symbol": "ráan phàk", "asp": "有気", "place": "両唇", "type": "aux", "pair": "D02"}, {"id": "D05", "thai": "น้ำตาล", "symbol": "nám taan", "asp": "無気", "place": "歯茎", "type": "aux", "pair": "D03"}, {"id": "D06", "thai": "น้ำธาร", "symbol": "nám thaan", "asp": "有気", "place": "歯茎", "type": "aux", "pair": "D03"}, {"id": "D07", "thai": "คำตาย", "symbol": "kham taay", "asp": "無気", "place": "歯茎", "type": "aux", "pair": "D04"}, {"id": "D08", "thai": "คำทาย", "symbol": "kham thaay", "asp": "有気", "place": "歯茎", "type": "aux", "pair": "D04"}, {"id": "D09", "thai": "ถูกกัด", "symbol": "thùuk kàt", "asp": "無気", "place": "軟口蓋", "type": "aux", "pair": "D05"}, {"id": "D10", "thai": "ถูกขัด", "symbol": "thùuk khàt", "asp": "有気", "place": "軟口蓋", "type": "aux", "pair": "D05"}, {"id": "D11", "thai": "หัวเก่า", "symbol": "hǔa kàw", "asp": "無気", "place": "軟口蓋", "type": "aux", "pair": "D06"}, {"id": "D12", "thai": "หัวเข่า", "symbol": "hǔa khàw", "asp": "有気", "place": "軟口蓋", "type": "aux", "pair": "D06"}, {"id": "J02", "thai": "単語", "symbol": "たんご", "asp": "無声", "place": "歯茎", "type": "jp", "pair": ""}, {"id": "J05", "thai": "天気", "symbol": "てんき", "asp": "無声", "place": "歯茎", "type": "jp", "pair": ""}, {"id": "J09", "thai": "止まる", "symbol": "とまる", "asp": "無声", "place": "歯茎", "type": "jp", "pair": ""}, {"id": "J10", "thai": "大根", "symbol": "だいこん", "asp": "有声", "place": "歯茎", "type": "jp", "pair": ""}, {"id": "J14", "thai": "電車", "symbol": "でんしゃ", "asp": "有声", "place": "歯茎", "type": "jp", "pair": ""}, {"id": "J18", "thai": "独占", "symbol": "どくせん", "asp": "有声", "place": "歯茎", "type": "jp", "pair": ""}, {"id": "J19", "thai": "パンダ", "symbol": "ぱんだ", "asp": "無声", "place": "両唇", "type": "jp", "pair": ""}, {"id": "J21", "thai": "ペンギン", "symbol": "ぺんぎん", "asp": "無声", "place": "両唇", "type": "jp", "pair": ""}, {"id": "J23", "thai": "ポスト", "symbol": "ぽすと", "asp": "無声", "place": "両唇", "type": "jp", "pair": ""}, {"id": "J25", "thai": "カメラ", "symbol": "かめら", "asp": "無声", "place": "軟口蓋", "type": "jp", "pair": ""}, {"id": "J27", "thai": "計画", "symbol": "けいかく", "asp": "無声", "place": "軟口蓋", "type": "jp", "pair": ""}, {"id": "J29", "thai": "言葉", "symbol": "ことば", "asp": "無声", "place": "軟口蓋", "type": "jp", "pair": ""}, {"id": "J31", "thai": "バナナ", "symbol": "ばなな", "asp": "有声", "place": "両唇", "type": "jp", "pair": ""}, {"id": "J33", "thai": "便利", "symbol": "べんり", "asp": "有声", "place": "両唇", "type": "jp", "pair": ""}, {"id": "J35", "thai": "ボタン", "symbol": "ぼたん", "asp": "有声", "place": "両唇", "type": "jp", "pair": ""}];
-const CFG = Object.assign({ endpoint: "", consentUrl: "", contact: "", withdrawDeadline: "", reps: 2, fillers: true, practice: 3,
+const CFG = Object.assign({ endpoint: "", consentUrl: "", listenUrl: "", contact: "", withdrawDeadline: "", reps: 2, fillers: true, practice: 3,
   japanese: "auto", breakEvery: 40 }, window.REC_CONFIG || {});
 const QS = new URLSearchParams(location.search);
 const DEMO = QS.get("demo") === "1";
 const SENDING = !!CFG.endpoint && (!DEMO || QS.get("send") === "1");
 const STORE = DEMO ? "thai_rec_online_demo" : "thai_rec_online_v1";
+// 録音と聞き取りで同じ番号を使うための記録（この機器のブラウザの中だけ。聞き取りのページと共有）
+// {id, info, rec:"started"|"done", listen:"started"|"done"}
+const LKEY = DEMO ? "thai_study_link_demo" : "thai_study_link_v1";
+const getLink = () => { try { return JSON.parse(localStorage.getItem(LKEY) || "null"); } catch (e) { return null; } };
+const setLink = o => { try { if (o) localStorage.setItem(LKEY, JSON.stringify(o)); else localStorage.removeItem(LKEY); } catch (e) {} };
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const esc = x => String(x ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
@@ -101,7 +106,7 @@ const TX = {
   ja: {
     title: "タイ語の音の聞き取りと発音に関する研究", sub: "発音の録音（オンライン版）",
     intro: n => `画面に出る単語を1つずつ読み、録音していただきます。時間は<b>約15〜20分</b>です。
-<ul class="tight"><li><b>静かな部屋</b>で行ってください（エアコン・テレビ・音楽は止め、窓を閉めてください）。</li>
+<ul class="tight">${CFG.listenUrl ? "<li>研究への参加は、<b>①録音（このページ）→ ②聞き取り（約15〜20分）</b>の順です。録音が終わると、聞き取りのページに進めます。②は別の日でもかまいません。</li>" : ""}<li><b>静かな部屋</b>で行ってください（エアコン・テレビ・音楽は止め、窓を閉めてください）。</li>
 <li>スマートフォン、タブレット、パソコンのどれでもできます。<b>Bluetooth のイヤホンやヘッドセットは外してください</b>（録音の音質が下がるため）。</li>
 <li>途中で休んでも、同じ機器・同じブラウザで開き直せば続きからできます。</li>
 <li>通信量は約50MBです。Wi-Fi をおすすめします。</li></ul>`,
@@ -116,7 +121,7 @@ const TX = {
     yes: "同意する", no: "同意しない", contact: "問い合わせ先",
     next: "次へ", start: "録音を始める", choose: "（選んでください）", need: "＊の項目を入力してください。", needPlay: "任意項目の「同意する／同意しない」を選んでください。",
     regTitle: "参加者情報", regNote: "氏名やメールアドレスは入力しないでください。",
-    pid: "参加者ID（研究者から伝えられた場合のみ）", group: "あなたについて ＊",
+    group: "あなたについて ＊",
     groups: ["日本語母語のタイ語学習者", "タイ語母語話者（統制群）", "日本語母語のタイ語未学習者（統制群）", "その他"],
     level: "タイ語のレベル ＊", levels: ["初級", "初中級", "中級", "中上級", "上級", "未学習", "母語話者"],
     months: "タイ語の学習期間（月）", stay: "タイでの滞在期間（月）", age: "年齢", gender: "性別", genders: ["回答しない", "女性", "男性", "その他"],
@@ -153,6 +158,9 @@ const TX = {
     finBad: "送信が終わっていません。通信を確認して「もう一度送る」を押してください。\nうまくいかないときは「ファイルを保存」を押し、保存した ZIP を研究者に送ってください。",
     resend: "もう一度送る", zip: "ファイルを保存（ZIP）",
     done: "すべて送信できました。お疲れさまでした。\nご協力ありがとうございました。このページを閉じてかまいません。", doneTest: "テストは終わりです。音声は送信していません。",
+    done1: "録音はすべて送信できました。ありがとうございました。", next2: "次は<b>②聞き取り</b>（約15〜20分）です。ヘッドホンかイヤホンを用意してください。", goListen: "②聞き取りへ進む",
+    later: "あとで、または別の日に行うときは、同じ機器・同じブラウザで同じリンクを開いてください。別の機器で行うときは、下のリンクをコピーして使ってください。", copy2: "②のリンクをコピー",
+    allDone: "①録音も②聞き取りも終わっています。ご協力ありがとうございました。", newP: "別の人が参加する", newQ: "もう一度押すと、新しい番号で最初から始めます",
     yourId: "あなたの番号", idNote: "同意の撤回やお問い合わせのときに必要です。画面を保存（スクリーンショット）してください。",
     resumeT: "途中までの録音があります", resumeN: (id, i, n) => `番号 ${id}・${i} / ${n} まで録音済み`, resume: "続きから始める", restart: "最初からやり直す",
     restartQ: "もう一度押すと、この機器に残っている録音を消して最初から始めます", inapp: "アプリの中のブラウザでは録音できないことがあります。Safari または Chrome で開いてください。", openExt: "外部のブラウザで開く", copy: "リンクをコピー", copied: "コピーしました",
@@ -161,7 +169,7 @@ const TX = {
   th: {
     title: "งานวิจัยเกี่ยวกับการฟังและการออกเสียงภาษาไทย", sub: "การอัดเสียง (ออนไลน์)",
     intro: () => `อ่านคำที่ขึ้นบนหน้าจอทีละคำและอัดเสียง ใช้เวลา<b>ประมาณ 15–20 นาที</b>
-<ul class="tight"><li>ทำใน<b>ห้องที่เงียบ</b> (ปิดแอร์ ทีวี เพลง และปิดหน้าต่าง)</li>
+<ul class="tight">${CFG.listenUrl ? "<li>การเข้าร่วมมี 2 ส่วนตามลำดับ คือ <b>① อัดเสียง (หน้านี้) → ② การฟัง (ประมาณ 15–20 นาที)</b> อัดเสร็จแล้วจะไปหน้าการฟังต่อได้เลย ส่วน ② จะทำวันอื่นก็ได้</li>" : ""}<li>ทำใน<b>ห้องที่เงียบ</b> (ปิดแอร์ ทีวี เพลง และปิดหน้าต่าง)</li>
 <li>ใช้มือถือ แท็บเล็ต หรือคอมพิวเตอร์ก็ได้ <b>กรุณาถอดหูฟัง Bluetooth</b> เพราะทำให้คุณภาพเสียงที่อัดแย่ลง</li>
 <li>หยุดพักกลางคันได้ เปิดลิงก์เดิมในเครื่องและเบราว์เซอร์เดิมเพื่อทำต่อ</li>
 <li>ใช้อินเทอร์เน็ตประมาณ 50 MB แนะนำให้ใช้ Wi-Fi</li></ul>`,
@@ -176,7 +184,7 @@ const TX = {
     yes: "ยินยอม", no: "ไม่ยินยอม", contact: "ติดต่อ",
     next: "ถัดไป", start: "เริ่มอัดเสียง", choose: "(กรุณาเลือก)", need: "กรุณากรอกข้อที่มี ＊", needPlay: "กรุณาเลือก “ยินยอม” หรือ “ไม่ยินยอม” ในข้อที่เลือกได้ตามสมัครใจ",
     regTitle: "ข้อมูลผู้เข้าร่วม", regNote: "กรุณาอย่ากรอกชื่อหรืออีเมล",
-    pid: "รหัสผู้เข้าร่วม (เฉพาะเมื่อได้รับจากผู้วิจัย)", group: "เกี่ยวกับคุณ ＊",
+    group: "เกี่ยวกับคุณ ＊",
     groups: ["ผู้เรียนภาษาไทยที่พูดภาษาญี่ปุ่นเป็นภาษาแม่", "เจ้าของภาษาไทย", "ผู้พูดภาษาญี่ปุ่นที่ไม่เคยเรียนภาษาไทย", "อื่น ๆ"],
     level: "ระดับภาษาไทย ＊", levels: ["ต้น", "ต้น–กลาง", "กลาง", "กลาง–สูง", "สูง", "ไม่เคยเรียน", "เจ้าของภาษา"],
     months: "เรียนภาษาไทยมาแล้ว (เดือน)", stay: "เคยอยู่ไทย (เดือน)", age: "อายุ", gender: "เพศ", genders: ["ไม่ตอบ", "หญิง", "ชาย", "อื่น ๆ"],
@@ -213,6 +221,9 @@ const TX = {
     finBad: "ยังส่งไม่ครบ กรุณาตรวจอินเทอร์เน็ตแล้วกด “ส่งอีกครั้ง”\nถ้ายังไม่ได้ ให้กด “บันทึกไฟล์” แล้วส่งไฟล์ ZIP ให้ผู้วิจัย",
     resend: "ส่งอีกครั้ง", zip: "บันทึกไฟล์ (ZIP)",
     done: "ส่งครบทุกไฟล์แล้ว\nขอบคุณที่ให้ความร่วมมือ ปิดหน้านี้ได้เลย", doneTest: "จบการทดสอบ ไม่ได้ส่งไฟล์เสียง",
+    done1: "ส่งเสียงครบทุกไฟล์แล้ว ขอบคุณที่ให้ความร่วมมือ", next2: "ต่อไปเป็น<b>ส่วน ② การฟัง</b> (ประมาณ 15–20 นาที) กรุณาเตรียมหูฟัง", goListen: "ไปส่วน ② การฟัง",
+    later: "ถ้าจะทำทีหลังหรือวันอื่น ให้เปิดลิงก์เดิมในเครื่องและเบราว์เซอร์เดิม ถ้าจะทำในเครื่องอื่น ให้คัดลอกลิงก์ด้านล่างไปใช้", copy2: "คัดลอกลิงก์ส่วน ②",
+    allDone: "ทำครบทั้งส่วน ① อัดเสียง และ ② การฟังแล้ว ขอบคุณที่ให้ความร่วมมือ", newP: "มีผู้เข้าร่วมอีกคน", newQ: "กดอีกครั้งเพื่อเริ่มใหม่ตั้งแต่ต้นด้วยรหัสใหม่",
     yourId: "รหัสของคุณ", idNote: "ใช้เมื่อต้องการถอนตัวหรือสอบถาม กรุณาบันทึกภาพหน้าจอไว้",
     resumeT: "มีการอัดที่ค้างอยู่", resumeN: (id, i, n) => `รหัส ${id} อัดแล้ว ${i} / ${n}`, resume: "ทำต่อ", restart: "เริ่มใหม่ทั้งหมด",
     restartQ: "กดอีกครั้งเพื่อลบเสียงที่ค้างในเครื่องนี้และเริ่มใหม่", inapp: "เบราว์เซอร์ในแอปอาจอัดเสียงไม่ได้ กรุณาเปิดด้วย Safari หรือ Chrome", openExt: "เปิดในเบราว์เซอร์ภายนอก", copy: "คัดลอกลิงก์", copied: "คัดลอกแล้ว",
@@ -258,7 +269,31 @@ function persist() { try { localStorage.setItem(STORE, JSON.stringify(P)); } cat
 const A = { ctx: null, stream: null, src: null, node: null, rec: false, chunks: [], pre: [], preLen: 0, frames: 0, peakNow: 0, label: "", settings: {} };
 const PRE_S = 0.3, TAIL_S = 0.3;
 const WORKLET = `class C extends AudioWorkletProcessor { process(i) { const c = i[0] && i[0][0]; if (c) this.port.postMessage(c.slice(0)); return true; } } registerProcessor("cap", C);`;
+/* iPhone・iPad：マイクが開いている間は、再生が耳用の小さいスピーカーから出る（WebKit bug 326286, 236219）。
+   聞くときだけマイクを閉じてふつうのスピーカーに戻し、聞き終わったら同じ設定で開き直す。録音の設定は変えない。 */
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const audioType = t => { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch (e) {} };
+function releaseMic() {
+  if (A.stream) A.stream.getTracks().forEach(t => { t.onended = null; t.stop(); });
+  if (A.src) { A.src.disconnect(); A.src = null; }
+  A.stream = null; A.peakNow = 0; A.pre = []; A.preLen = 0;
+}
+let reopening = null;
+function ensureMic() {
+  if (reopening) return reopening;
+  if (micAlive()) return Promise.resolve();
+  return reopening = (async () => {
+    if (A.stream && !A.lost && A.ctx) { await Promise.race([A.ctx.resume(), sleep(400)]); if (micAlive()) return; }
+    const flowing = async () => { A.peakNow = 0; for (let i = 0; i < 30 && !A.peakNow; i++) await sleep(50); return A.peakNow > 0; };
+    await openMic(A.deviceId);
+    if (IOS) {                             // 開き直した直後に無音しか来ないことがあれば、作り直す
+      if (!await flowing()) { try { await A.ctx.close(); } catch (e) {} await openMic(A.deviceId); await flowing(); }
+      await sleep(300); A.pre = []; A.preLen = 0;
+    }
+  })().finally(() => { reopening = null; });
+}
 async function openMic(deviceId) {
+  audioType("auto");
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw Object.assign(new Error("none"), { none: true });
   if (A.stream) A.stream.getTracks().forEach(t => { t.onended = null; t.stop(); });
   if (!A.ctx || A.ctx.state === "closed") { A.ctx = new (window.AudioContext || window.webkitAudioContext)(); A.node = null; }
@@ -270,6 +305,7 @@ async function openMic(deviceId) {
   A.deviceId = deviceId; A.label = tr.label || ""; A.settings = tr.getSettings ? tr.getSettings() : {}; A.lost = false;
   tr.onended = () => { A.lost = true; };
   if (A.src) A.src.disconnect();
+  A.want = true;
   A.src = A.ctx.createMediaStreamSource(A.stream);
   if (!A.node) {
     try {
@@ -329,8 +365,23 @@ function wav(x, sr) {
   return b;
 }
 let audioEl = null;
-function play(buf) { stopPlay(); audioEl = new Audio(URL.createObjectURL(new Blob([buf], { type: "audio/wav" }))); audioEl.play().catch(() => {}); }
-function stopPlay() { if (audioEl) { audioEl.pause(); URL.revokeObjectURL(audioEl.src); audioEl = null; } }
+/* 聞くための音だけ、いちばん大きいところをそろえて大きくする（保存・送信するファイルはそのまま） */
+function louder(buf) {
+  const out = buf.slice(0), v = new Int16Array(out, 44); let pk = 1; for (let i = 0; i < v.length; i++) pk = Math.max(pk, Math.abs(v[i]));
+  const g = Math.max(1, Math.min(15, 0.9 * 32767 / pk)); for (let i = 0; i < v.length; i++) v[i] = Math.round(v[i] * g);
+  return out;
+}
+function play(buf) {
+  stopPlay(false);
+  if (IOS) { releaseMic(); audioType("playback"); }
+  const a = audioEl = new Audio(URL.createObjectURL(new Blob([louder(buf)], { type: "audio/wav" })));
+  a.onended = a.onerror = () => { if (audioEl === a) stopPlay(); };
+  a.play().catch(() => { if (audioEl === a) stopPlay(); });
+}
+function stopPlay(reopen = true) {
+  if (audioEl) { audioEl.onended = audioEl.onerror = null; audioEl.pause(); URL.revokeObjectURL(audioEl.src); audioEl = null; }
+  if (reopen && IOS && A.want && !A.stream) ensureMic().catch(() => {});
+}
 
 /* ================= 送信 ================= */
 async function post(body, ms = 90000) {
@@ -398,7 +449,8 @@ function buildList(group) {
 const fileName = t => `${P.id}_${t.item}_${t.cond}_${t.rep}.wav`;
 
 /* ================= 画面：はじめ〜マイク ================= */
-const FORM = { id: (QS.get("id") || "").toUpperCase().replace(/[^A-Z0-9\-]/g, "").slice(0, 12), group: "", level: "", months: "", stay: "", age: "", gender: "0", l1: "", region: "", other: "", agree: false, play: "" };
+const LINK0 = getLink();
+const FORM = { id: (QS.get("id") || (LINK0 && !LINK0.rec && LINK0.id) || "").toUpperCase().replace(/[^A-Z0-9\-]/g, "").slice(0, 12), group: "", level: "", months: "", stay: "", age: "", gender: "0", l1: "", region: "", other: "", agree: false, play: "" };
 function page(html, redraw) {
   $("exp").style.display = "none"; const el = $("setup"); el.style.display = ""; document.documentElement.lang = S.lang; scrollTo(0, 0);
   el.innerHTML = `<div class="lang"><button class="${S.lang === "ja" ? "" : "secondary"}" data-l="ja">日本語</button><button class="${S.lang === "th" ? "" : "secondary"}" data-l="th">ไทย</button></div>
@@ -408,7 +460,9 @@ function page(html, redraw) {
 const UA = navigator.userAgent, LINE = /\bLine\//i.test(UA), INAPP = LINE || /FBAN|FBAV|Instagram|MicroMessenger|KAKAOTALK/i.test(UA);
 function welcome() {
   let saved = null; try { saved = JSON.parse(localStorage.getItem(STORE) || "null"); } catch (e) {}
-  if (saved && (!saved.started || saved.finished || (FORM.id && FORM.id !== saved.requested && FORM.id !== saved.id))) saved = null;
+  if (saved && (!(saved.list && saved.list.length) || saved.finished || (FORM.id && FORM.id !== saved.requested && FORM.id !== saved.id))) saved = null;
+  const link = getLink();                // 録音が終わっている人には、同じリンクから②へ進んでもらう
+  if (!saved && CFG.listenUrl && link && link.rec === "done" && (!QS.get("id") || FORM.id === link.id || FORM.id === link.requested)) return afterPage(link);
   const m = /^(\d+)-(\d+)-(\d+)$/.exec(CFG.withdrawDeadline), dl = m ? T("date")(+m[1], +m[2], +m[3]) : "";
   const ext = new URL(location.href); ext.searchParams.set("openExternalBrowser", "1");
   page(`${INAPP ? `<div class="status warn">${T("inapp")}</div>${LINE ? `<a href="${esc(ext.href)}"><button class="wide">${T("openExt")}</button></a>` : ""}<button class="secondary wide" id="copy">${T("copy")}</button>` : ""}
@@ -424,21 +478,39 @@ function welcome() {
     try { await navigator.clipboard.writeText(u.href); $("copy").textContent = T("copied"); } catch (e) { $("copy").textContent = u.href; } };
   if (saved) {
     $("res").onclick = () => { P = saved; S.lang = P.lang || S.lang; if (P.idx >= P.list.length) { S.redo = null; pump(); finish(); } else { pump(); micPage(); } };
-    $("rst").onclick = async () => { if (!S.sure) { S.sure = true; $("rst").textContent = T("restartQ"); return; } S.sure = false; await clearSession(saved.session); welcome(); };
+    $("rst").onclick = async () => { if (!S.sure) { S.sure = true; $("rst").textContent = T("restartQ"); return; } S.sure = false; await clearSession(saved.session); setLink(null); welcome(); };
     return;
   }
   $("agree").onchange = e => { FORM.agree = e.target.checked; $("nx").disabled = !FORM.agree; };
   for (const r of document.querySelectorAll("[name=pl]")) r.onchange = () => { FORM.play = r.value; };
   $("nx").onclick = () => { if (!FORM.play) { $("err").textContent = T("needPlay"); return; } infoPage(); };
 }
+/* ②聞き取りへの案内 */
+function listenHref(ext) {
+  const u = new URL(CFG.listenUrl, location.href); u.searchParams.set("id", (getLink() || P).id); u.searchParams.set("lang", S.lang);
+  for (const k of ["demo", "send"]) if (QS.get(k)) u.searchParams.set(k, QS.get(k));
+  if (ext) u.searchParams.set("openExternalBrowser", "1");
+  return u.href;
+}
+const nextBox = () => `<p style="margin-top:14px">${T("next2")}</p><a href="${esc(listenHref())}" id="goL" style="display:block;text-decoration:none"><button class="wide" tabindex="-1">${T("goListen")}</button></a>
+  <p class="note" style="margin-top:14px">${T("later")}</p><button class="secondary wide" id="cp2">${T("copy2")}</button>`;
+function bindNext() { $("cp2").onclick = async () => { const h = listenHref(true); try { await navigator.clipboard.writeText(h); $("cp2").textContent = T("copied"); } catch (e) { $("cp2").textContent = h; } }; }
+function afterPage(link) {
+  const all = link.listen === "done";
+  page(`<div class="card"><p>${T(all ? "allDone" : "done1")}</p>${all ? "" : nextBox()}</div>
+    <div class="card"><p class="note">${T("yourId")}</p><div class="bigid">${esc(link.id)}</div><p class="note">${T("idNote")}</p></div>
+    <button class="secondary wide" id="np">${T("newP")}</button>`, welcome);
+  if (!all) bindNext();
+  $("np").onclick = () => { if (!S.sure) { S.sure = true; $("np").textContent = T("newQ"); return; } S.sure = false; setLink(null); welcome(); };
+}
 function infoPage() {
   const opt = (k, vals, first) => `<select id="f_${k}">${first ? `<option value="">${T("choose")}</option>` : ""}${vals.map((g, i) => `<option value="${i}" ${FORM[k] === String(i) ? "selected" : ""}>${g}</option>`).join("")}</select>`;
   const inp = (k, type = "text") => `<input type="${type}" id="f_${k}" value="${esc(FORM[k])}" ${type === "number" ? 'min="0" inputmode="numeric"' : 'maxlength="60"'}>`;
-  const f = (k, html) => `<div><label class="f" for="f_${k}">${T(k === "id" ? "pid" : k)}</label>${html}</div>`;
-  page(`<h2>${T("regTitle")}</h2><p class="note">${T("regNote")}</p><div class="card">${f("id", inp("id"))}${f("group", opt("group", T("groups"), true))}${f("level", opt("level", T("levels"), true))}
+  const f = (k, html) => `<div><label class="f" for="f_${k}">${T(k)}</label>${html}</div>`;
+  page(`<h2>${T("regTitle")}</h2><p class="note">${T("regNote")}</p><div class="card">${FORM.id ? `<p class="note">${T("yourId")}：<b>${esc(FORM.id)}</b></p>` : ""}${f("group", opt("group", T("groups"), true))}${f("level", opt("level", T("levels"), true))}
     <div class="two">${f("months", inp("months", "number"))}${f("stay", inp("stay", "number"))}${f("age", inp("age", "number"))}${f("gender", opt("gender", T("genders")))}</div>
     ${f("l1", inp("l1"))}${f("region", inp("region"))}${f("other", inp("other"))}</div><div class="status err" id="err"></div><button class="wide" id="nx">${T("next")}</button>`, () => { read(); infoPage(); });
-  const read = () => { for (const k of ["id", "group", "level", "months", "stay", "age", "gender", "l1", "region", "other"]) FORM[k] = $("f_" + k).value.trim(); };
+  const read = () => { for (const k of ["group", "level", "months", "stay", "age", "gender", "l1", "region", "other"]) FORM[k] = $("f_" + k).value.trim(); };
   $("f_group").onchange = e => { const v = e.target.value; if (v === "1") $("f_level").value = "6"; if (v === "2") $("f_level").value = "5"; };
   $("nx").onclick = async () => {
     read();
@@ -455,6 +527,8 @@ function infoPage() {
       catch (e) { $("err").textContent = T("regFail"); $("nx").disabled = false; $("nx").textContent = T("next"); return; }
     }
     P.list = buildList(info.group);
+    persist();                           // ここで閉じても、次に開いたとき同じ番号で続けられる
+    const l0 = getLink(); setLink({ id: P.id, requested, info, rec: "started", listen: l0 && l0.id === P.id ? l0.listen : undefined });
     micPage();
   };
 }
@@ -467,8 +541,9 @@ function micPage() {
     <button class="wide" id="nx" disabled>${T("start")}</button>`, micPage);
   const ms = (t, c = "") => { $("ms").textContent = t; $("ms").className = "status " + c; };
   const turnOn = async dev => {
-    ms(T("micAsk")); $("on").disabled = true; stopPlay();
+    ms(T("micAsk")); $("on").disabled = true; stopPlay(false);
     try {
+      if (reopening) await reopening.catch(() => {});
       await openMic(dev);
       const ds = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "audioinput");
       if (!$("on")) return;
@@ -484,7 +559,9 @@ function micPage() {
   };
   $("on").onclick = () => turnOn();
   $("tb").onclick = async () => {
-    stopPlay(); $("tb").disabled = true; $("ts").className = "status"; $("ts").textContent = T("testing"); if (!micAlive()) await A.ctx.resume();
+    stopPlay(); $("tb").disabled = true; $("ts").className = "status"; $("ts").textContent = T("wait");
+    try { await ensureMic(); } catch (e) { if ($("tb")) { $("ts").textContent = T("micErr"); $("tb").disabled = false; } return; } if (!$("tb")) return;
+    $("ts").textContent = T("testing");
     recStart(false); await sleep(3000); const x = await recStop(); if (!$("tb")) return;
     const q = analyse(x, A.ctx.sampleRate); tries++; test = wav(x, A.ctx.sampleRate);
     const r = q.peak > 0.97 ? "testLoud" : q.peak < 0.04 ? "testQuiet" : "testOk";
@@ -526,7 +603,8 @@ function showWord(tip = "") {
     <div class="prev" id="pv">${redo ? `<button class="secondary small" id="cx">${T("cancel")}</button>` : prev && P.takes[fileName(prev)] ? `<span>${T("prev")}：${esc(prev.cond === "jp" ? prev.thai : (prev.symbol || prev.thai))}</span><button class="secondary small" id="pl">${T("replay")}</button><button class="secondary small" id="rd">${T("redo")}</button>` : ""}</div>`;
   $("rb").onclick = toggle;
   if ($("cx")) $("cx").onclick = () => { if (R.state === "ready") { R.view = P.idx; R.tries = 0; showWord(); } };
-  if ($("pl")) $("pl").onclick = async () => { const b = await getWav(fileName(prev)); if (b && R.state === "ready") play(b); };
+  if ($("pl")) { let b = null; const got = getWav(fileName(prev)).then(x => { b = x; });   // 先に読んでおく（iPhone はタップと同時でないと再生できないため）
+    $("pl").onclick = async () => { if (!b) await got; if (b && R.state === "ready") play(b); }; }
   if ($("rd")) $("rd").onclick = () => { if (R.state === "ready") { stopPlay(); R.view = P.idx - 1; R.tries = 0; showWord(); } };
 }
 function setState(k, go) { $("state").textContent = T(k); $("state").className = go ? "go" : ""; }
@@ -539,7 +617,7 @@ async function toggle() {
 }
 async function startTake() {
   const token = R.token = {}; R.state = "wait"; stopPlay(); $("tip").textContent = ""; $("pv").innerHTML = ""; setState("wait");
-  if (!micAlive()) { try { await Promise.race([A.ctx.resume(), sleep(400)]); if (!micAlive()) await openMic(A.deviceId); } catch (e) { if (R.token === token) showWord(T("micErr")); return; } if (R.token !== token) return; }
+  if (!micAlive() || reopening) { try { await ensureMic(); } catch (e) { if (R.token === token) showWord(T("micErr")); return; } if (R.token !== token) return; }
   const f0 = A.frames; recStart(true); $("rb").classList.add("on");
   await sleep(450);                      // ボタンを押す音が消えてから話してもらう
   if (R.token !== token) return;
@@ -591,9 +669,11 @@ addEventListener("keydown", e => { if (e.code === "Space" && ["ready", "flag", "
 /* ================= 終了 ================= */
 async function finish() {
   $("setup").style.display = "none"; $("exp").style.display = "flex"; $("pauseBtn").style.visibility = "hidden"; prog();
-  if (A.stream) A.stream.getTracks().forEach(t => { t.onended = null; t.stop(); });
+  A.want = false; stopPlay(false); if (reopening) reopening.catch(() => {}).then(releaseMic); releaseMic(); audioType("playback");
   const idBox = `<p class="note" style="margin-top:20px">${T("yourId")}</p><div class="bigid">${esc(P.id)}</div><p class="note">${T("idNote")}</p>`;
-  if (!SENDING) { P.finished = false; bigMsg(T("doneTest"), "", `<button class="secondary" style="margin-top:20px" id="zp">${T("zip")}</button>`); $("zp").onclick = zipAll; return; }
+  const recDone = () => { const l = getLink(); setLink({ ...(l && l.id === P.id ? l : { id: P.id, requested: P.requested, info: P.info }), rec: "done" }); };
+  const box = html => `<div style="max-width:420px;width:100%">${html}</div>`;
+  if (!SENDING) { P.finished = false; recDone(); bigMsg(T("doneTest"), "", `<button class="secondary" style="margin-top:20px" id="zp">${T("zip")}</button>${CFG.listenUrl ? box(nextBox()) : ""}`); $("zp").onclick = zipAll; if (CFG.listenUrl) bindNext(); return; }
   const draw = bad => { bigMsg(T(bad ? "finBad" : "finSend"), "", `<div class="bar" style="width:260px;margin-top:20px"><div id="fb"></div></div>${bad ? `<div class="row" style="margin-top:20px"><button id="rs">${T("resend")}</button><button class="secondary" id="zp">${T("zip")}</button></div><p class="note">${esc(S.lastErr || "")}</p>` : ""}${idBox}`);
     if (bad) { $("rs").onclick = send; $("zp").onclick = zipAll; } bar(); };
   const bar = () => { const n = Object.keys(P.takes).length; if ($("fb")) $("fb").style.width = 100 * (n - pending().length) / n + "%"; };
@@ -604,8 +684,10 @@ async function finish() {
       while (pending().length) { pump(); await sleep(400); if (fails > 5) throw new Error(S.lastErr); }
       await sendLog(true);
       P.finished = true; upStatus(); S.onUp = null;
+      recDone();
       await clearSession(P.session);
-      bigMsg(T("done"), "", idBox);
+      if (CFG.listenUrl && (getLink() || {}).listen !== "done") { bigMsg(T("done1"), "", box(nextBox()) + idBox); bindNext(); }
+      else bigMsg(T("done"), "", idBox);
     } catch (e) { S.lastErr = String(e && e.message || e); draw(true); }
   }
   send();

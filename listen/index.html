@@ -77,7 +77,7 @@
   @media (min-width: 700px) { .choices { gap: 24px; } .choice { min-height: 150px; } }
   .replay { margin-top: 20px; }
 </style>
-<script src="config.js?v=20261223d"></script>
+<script src="config.js?v=20261224a"></script>
 </head>
 <body>
 <div class="wrap" id="setup"></div>
@@ -94,12 +94,16 @@
    - 参加者が自分で登録 → 音声を読み込み → 音量確認 →（ヘッドホン確認）→ 識別・AX弁別
    - 結果は Google Apps Script（config.js の endpoint）に数試行ごとに送信。ブラウザ内にも保存し、送れなかった分は次に開いたとき再送
    ============================================================ */
-const CFG = Object.assign({ endpoint: "", audioBase: "audio/", stimuliCsv: "stimuli.csv", consentUrl: "", contact: "",
+const CFG = Object.assign({ endpoint: "", audioBase: "audio/", stimuliCsv: "stimuli.csv", consentUrl: "", recordUrl: "", contact: "",
   order: "auto", keys: "auto", identTalkers: "both", identReps: 1, axReps: 1, axCombos: "4", isi: 1500, iti: 700, timeout: 0, replayMain: 0,
   practice: 8, breakEvery: 36, noRepeat: true, autoPrep: false, headphoneCheck: true, sendEvery: 12 }, window.EXP_CONFIG || {});
 const QS = new URLSearchParams(location.search);
 const DEMO = QS.get("demo") === "1";
-const STORE = "listening_online_v1:";
+const STORE = DEMO ? "listening_online_demo:" : "listening_online_v1:";
+// 録音のページと共有する記録（この機器のブラウザの中だけ）：番号と参加者情報を引き継ぐ
+const LKEY = DEMO ? "thai_study_link_demo" : "thai_study_link_v1";
+const getLink = () => { try { return JSON.parse(localStorage.getItem(LKEY) || "null"); } catch (e) { return null; } };
+const setLink = o => { try { if (o) localStorage.setItem(LKEY, JSON.stringify(o)); else localStorage.removeItem(LKEY); } catch (e) {} };
 const TOUCH = matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
 if (TOUCH) document.documentElement.classList.add("touch");
 
@@ -124,14 +128,17 @@ const TX = {
     sub: "聞き取り実験（オンライン版）",
     intro: `タイ語の単語を聞いて、画面のボタンで答える実験です。所要時間は<b>約15〜20分</b>です。
 <ul class="tight"><li><b>静かな場所</b>で、<b>ヘッドホンかイヤホン</b>をつけて行ってください（スマートフォンのスピーカーは使わないでください）。</li>
-<li>スマートフォン・タブレット・パソコンのどれでもできます。途中で画面を閉じないでください。</li>
+<li>スマートフォン・タブレット・パソコンのどれでもできます。途中で閉じても、同じ機器・同じブラウザで開き直せば続きからできます。</li>
 <li>iPhone は<b>消音モード（マナーモード）を解除</b>してください。音が出ないことがあります。</li>
 <li>参加は自由で、いつでもやめられます。名前は記録しません。</li></ul>`,
     consentLink: "研究説明書を読む",
     consent: "研究説明書を読み、研究の内容を理解したうえで、参加に同意します。",
     next: "次へ", start: "はじめる", cont: "続ける",
     regTitle: "参加者情報", regNote: "研究の分析に使います。名前やメールアドレスは入力しないでください。",
-    pid: "参加者ID（研究者から伝えられた場合のみ。空欄でよい）", pidPh: "例：L03",
+    pid: "あなたの番号（録音の最後に表示された番号。なければ空欄）", pidPh: "例：L51", myId: "あなたの番号",
+    notRec: "先に「録音」をお願いしています。まだ録音をしていない方は、こちらから始めてください。", goRec: "録音のページへ",
+    resumeT: "途中までの回答があります", resumeN: (id, n) => `番号 ${id}・${n} 問まで回答済み`, resume: "続きから始める", restart: "最初からやり直す", restartQ: "もう一度押すと、最初から始めます",
+    allDone: "聞き取り実験は終わっています。ご協力ありがとうございました。", newP: "別の人が参加する", newQ: "もう一度押すと、新しく始めます",
     group: "あなたについて", groups: ["日本語母語のタイ語学習者", "タイ語母語話者（統制群）", "日本語母語のタイ語未学習者（統制群）", "その他"],
     level: "タイ語のレベル", levels: ["初級", "初中級", "中級", "中上級", "上級", "未学習", "母語話者"],
     months: "タイ語の学習期間（月）", stay: "タイでの滞在期間（月）", age: "年齢", gender: "性別",
@@ -186,7 +193,7 @@ ${k}
     progIdent: "課題１", progAx: "課題２", practice: "練習",
     abort: "やめる", abortQ: "実験をやめますか？ここまでの結果は送信されます。",
     endTitle: "実験はこれで終わりです。ご協力ありがとうございました。",
-    aborted: "実験を中断しました。ご協力ありがとうございました。",
+    aborted: "実験を中断しました。ご協力ありがとうございました。\n続けたくなったら、同じ機器・同じブラウザでこのページを開き直すと、続きからできます。",
     yourId: "あなたの参加者ID", idNote: "参加を取りやめたいときは、このIDを研究者に伝えてください。",
     sending: "結果を送信しています…", sentOk: "✓ 結果を送信しました。この画面は閉じてかまいません。",
     sentNg: "結果を送信できませんでした。通信のよい場所で「もう一度送る」を押してください。\nそれでも送れない場合は「CSVを保存」を押し、そのファイルを研究者に送ってください。",
@@ -200,14 +207,17 @@ ${k}
     sub: "การทดลองการฟัง (เวอร์ชันออนไลน์)",
     intro: `การทดลองนี้ให้ฟังคำภาษาไทย แล้วตอบโดยกดปุ่มบนหน้าจอ ใช้เวลาประมาณ <b>15–20 นาที</b>
 <ul class="tight"><li>กรุณาทำใน<b>ที่เงียบ</b> และ<b>ใส่หูฟัง</b> (ไม่ใช้ลำโพงโทรศัพท์)</li>
-<li>ทำได้ทั้งในโทรศัพท์ แท็บเล็ต หรือคอมพิวเตอร์ ระหว่างทำกรุณาอย่าปิดหน้านี้</li>
+<li>ทำได้ทั้งในโทรศัพท์ แท็บเล็ต หรือคอมพิวเตอร์ ถ้าปิดกลางคัน เปิดใหม่ในเครื่องและเบราว์เซอร์เดิมเพื่อทำต่อได้</li>
 <li>ถ้าใช้ iPhone กรุณา<b>ปิดโหมดเงียบ</b> ไม่อย่างนั้นอาจไม่มีเสียง</li>
 <li>การเข้าร่วมเป็นไปโดยสมัครใจ หยุดได้ทุกเมื่อ และจะไม่มีการบันทึกชื่อ</li></ul>`,
     consentLink: "อ่านเอกสารชี้แจงการวิจัย",
     consent: "ข้าพเจ้าได้อ่านเอกสารชี้แจงการวิจัย เข้าใจเนื้อหา และยินยอมเข้าร่วมการวิจัย",
     next: "ถัดไป", start: "เริ่ม", cont: "ทำต่อ",
     regTitle: "ข้อมูลผู้เข้าร่วม", regNote: "ใช้สำหรับการวิเคราะห์ในงานวิจัย กรุณาอย่ากรอกชื่อหรืออีเมล",
-    pid: "รหัสผู้เข้าร่วม (เฉพาะกรณีที่ผู้วิจัยแจ้งให้ เว้นว่างได้)", pidPh: "เช่น L03",
+    pid: "รหัสของคุณ (รหัสที่แสดงตอนอัดเสียงเสร็จ ถ้าไม่มีให้เว้นว่าง)", pidPh: "เช่น L51", myId: "รหัสของคุณ",
+    notRec: "กรุณาทำส่วนอัดเสียงก่อน ถ้ายังไม่ได้อัดเสียง ให้เริ่มจากลิงก์นี้", goRec: "ไปหน้าอัดเสียง",
+    resumeT: "มีคำตอบที่ทำค้างไว้", resumeN: (id, n) => `รหัส ${id} ตอบแล้ว ${n} ข้อ`, resume: "ทำต่อ", restart: "เริ่มใหม่ทั้งหมด", restartQ: "กดอีกครั้งเพื่อเริ่มใหม่ตั้งแต่ต้น",
+    allDone: "ทำส่วนการฟังเสร็จแล้ว ขอบคุณที่ให้ความร่วมมือ", newP: "มีผู้เข้าร่วมอีกคน", newQ: "กดอีกครั้งเพื่อเริ่มใหม่",
     group: "เกี่ยวกับคุณ", groups: ["ผู้เรียนภาษาไทยที่มีภาษาญี่ปุ่นเป็นภาษาแม่", "เจ้าของภาษาไทย", "คนญี่ปุ่นที่ไม่เคยเรียนภาษาไทย", "อื่น ๆ"],
     level: "ระดับภาษาไทย", levels: ["ต้น", "ต้น–กลาง", "กลาง", "กลาง–สูง", "สูง", "ไม่เคยเรียน", "เจ้าของภาษา"],
     months: "ระยะเวลาที่เรียนภาษาไทย (เดือน)", stay: "ระยะเวลาที่อยู่ในประเทศไทย (เดือน)", age: "อายุ", gender: "เพศ",
@@ -262,7 +272,7 @@ ${k}
     progIdent: "ส่วนที่ 1", progAx: "ส่วนที่ 2", practice: "ฝึก",
     abort: "หยุด", abortQ: "ต้องการหยุดการทดลองหรือไม่? ผลที่ทำไปแล้วจะถูกส่ง",
     endTitle: "จบการทดลองแล้ว ขอบคุณมากที่ให้ความร่วมมือ",
-    aborted: "หยุดการทดลองแล้ว ขอบคุณที่ให้ความร่วมมือ",
+    aborted: "หยุดการทดลองแล้ว ขอบคุณที่ให้ความร่วมมือ\nถ้าต้องการทำต่อ ให้เปิดหน้านี้ใหม่ในเครื่องและเบราว์เซอร์เดิม",
     yourId: "รหัสผู้เข้าร่วมของคุณ", idNote: "ถ้าต้องการถอนตัวจากการวิจัย กรุณาแจ้งรหัสนี้แก่ผู้วิจัย",
     sending: "กำลังส่งผล…", sentOk: "✓ ส่งผลเรียบร้อยแล้ว ปิดหน้านี้ได้เลย",
     sentNg: "ส่งผลไม่สำเร็จ กรุณากด \"ส่งอีกครั้ง\" ในที่ที่อินเทอร์เน็ตดี\nถ้ายังส่งไม่ได้ ให้กด \"บันทึก CSV\" แล้วส่งไฟล์นั้นให้ผู้วิจัย",
@@ -755,12 +765,23 @@ function instr(task) {
   const A = S.settings.keys === "A";
   return task === "ident" ? T("identI")(T("keysIdent")(A)) : T("axI")(T("keysAx")(A));
 }
+// The trial order is fixed once per session and saved, so that a session closed half-way can continue from the next trial.
+function blockTrials(task, kind) {
+  const k = task + "|" + kind;
+  if (!S.plan[k]) {
+    const ix = new Map(S.stimuli.map((s, i) => [s, i]));
+    S.plan[k] = (task === "ident" ? identTrials(kind) : axTrials(kind)).map(t => ({ ...t, a: ix.get(t.a), b: t.b ? ix.get(t.b) : undefined }));
+    autosave();
+  }
+  return S.plan[k].map(t => ({ ...t, a: S.stimuli[t.a], b: t.b === undefined ? undefined : S.stimuli[t.b] }));
+}
+const doneIn = (task, kind) => S.results.filter(r => r.task === (task === "ident" ? "識別" : "AX弁別") && r.phase === (kind === "practice" ? "練習" : "本番")).length;
+const blockDone = (task, kind) => { const p = S.plan[task + "|" + kind]; return !!p && doneIn(task, kind) >= p.length; };
 async function runBlock(task, kind) {
-  const trials = task === "ident" ? identTrials(kind) : axTrials(kind);
-  if (!trials.length) return;
-  for (let i = 0; i < trials.length; i++) {
+  const trials = blockTrials(task, kind), from = doneIn(task, kind);
+  for (let i = from; i < trials.length; i++) {
     if (S.aborted) return;
-    if (kind === "target" && S.settings.breakEvery > 0 && i > 0 && i % S.settings.breakEvery === 0) {
+    if (kind === "target" && S.settings.breakEvery > 0 && i > from && i % S.settings.breakEvery === 0) {
       setProgress("", 0, 0); flush();
       await waitTap(T("rest")(i, trials.length), T("cont"));
     }
@@ -832,13 +853,14 @@ async function headphoneCheck() {
 async function runExperiment() {
   const order = S.settings.order.split(",");
   await volumeCheck();
-  if (CFG.headphoneCheck && !S.aborted) await headphoneCheck();
+  if (CFG.headphoneCheck && !S.aborted && S.hpScore === "") await headphoneCheck();
   for (let k = 0; k < order.length; k++) {
     const task = order[k];
     S.taskPosition = k + 1;
     if (S.aborted) break;
+    if (blockDone(task, "target")) continue;           // finished before the page was closed
     setProgress("", 0, 0);
-    await waitTap(instr(task) + (S.settings.practice > 0 ? "\n" + T("practiceFirst") : ""), T("start"));
+    await waitTap(instr(task) + (S.settings.practice > 0 && !blockDone(task, "practice") ? "\n" + T("practiceFirst") : ""), T("start"));
     if (S.settings.practice > 0) {
       await runBlock(task, "practice");
       if (S.aborted) break;
@@ -864,7 +886,8 @@ const COLS = ["participant_id","group","task","phase","trial","trial_overall","t
   "session_id","online","lang","device","audio_output","headphone_check","base_latency_ms","output_latency_ms","screen","user_agent","replays"];
 function resultName(pid) { return `知覚実験_オンライン_${(pid || "noid").replace(/[^\w\-]/g, "_")}_${fileStamp()}.csv`; }
 function autosave() {
-  try { localStorage.setItem(STORE + S.sessionId, JSON.stringify({ pid: S.participant.id, sid: S.sessionId, rows: S.results, sent: S.sent, done: !!S.finished })); } catch (e) {}
+  try { localStorage.setItem(STORE + S.sessionId, JSON.stringify({ pid: S.participant.id, sid: S.sessionId, rows: S.results, sent: S.sent, done: !!S.finished && !S.aborted,
+    plan: S.plan, participant: S.participant, settings: S.settings, start: S.sessionStart, hp: S.hpScore, ver: AUDIO_VERSION, at: Date.now() })); } catch (e) {}
 }
 async function post(payload) {
   const body = JSON.stringify(payload);
@@ -900,6 +923,7 @@ async function finish() {
   keyHandler = null; $("abortBtn").style.display = "none"; setProgress("", 0, 0);
   try { S.wake && S.wake.release(); } catch (e) {}
   autosave();
+  if (!S.aborted) { const l = getLink(); setLink({ id: S.participant.id, rec: l && l.id === S.participant.id ? l.rec : undefined, requested: l && l.id === S.participant.id ? l.requested : undefined, listen: "done" }); }
   const head = `<div class="msg c">${S.aborted ? T("aborted") : T("endTitle")}</div>
     <div class="card" style="max-width:420px;width:100%"><div class="note">${T("yourId")}</div><div class="bigid">${esc(S.participant.id)}</div>
     <div class="note">${T("idNote")}</div></div>`;
@@ -914,7 +938,7 @@ async function finish() {
     if ($("retryBtn")) $("retryBtn").onclick = send;
   };
   const send = async () => { render("sending"); let ok = false; for (let k = 0; k < 3 && !ok; k++) { ok = await flush(); if (!ok) await sleep(1500); }
-    if (ok && S.sent >= S.results.length) { try { localStorage.removeItem(STORE + S.sessionId); } catch (e) {} }
+    if (ok && S.sent >= S.results.length && !S.aborted) { try { localStorage.removeItem(STORE + S.sessionId); } catch (e) {} }
     render(ok && S.sent >= S.results.length); };
   if (!CFG.endpoint || (S.demo && !QS.get("send"))) render(true); else send();
 }
@@ -936,9 +960,61 @@ function bindLang(rerender) { document.querySelectorAll("[data-lang]").forEach(b
 let FORM = { id: nfc(QS.get("id") || "").toUpperCase(), group: "", level: "", months: "", stay: "", age: "", gender: "", l1: "", region: "", other: "", hearing: "なし",
   device: /iPad|Tablet/i.test(navigator.userAgent) ? "タブレット" : /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "スマートフォン" : "パソコン", output: "", consent: false };
 
+// Same number and participant information as in the recording session (same device), unless the link names another ID
+const QID = FORM.id;
+function applyLink() {
+  const l = getLink(); if (!l || !l.id || (QID && QID !== l.id && QID !== l.requested)) return;
+  FORM.id = l.id;
+  if (l.info) for (const k of ["group", "level", "months", "stay", "age", "gender", "l1", "region", "other"]) if (l.info[k] && !FORM[k]) FORM[k] = l.info[k];
+}
+applyLink();
+function savedSession() {      // the latest unfinished session on this device that can still be continued
+  let best = null;
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!k.startsWith(STORE)) continue;
+    const o = JSON.parse(localStorage.getItem(k) || "null");
+    if (o && o.plan && !o.done && o.rows.length && o.ver === AUDIO_VERSION && (!FORM.id || FORM.id === o.pid) && (!best || o.at > best.at)) best = o; } } catch (e) {}
+  return best;
+}
+function twice(btn, q, fn) { let sure = false; btn.onclick = () => { if (!sure) { sure = true; btn.textContent = q; return; } fn(); }; }
+function screenReturn(saved) {
+  $("setup").innerHTML = `${langBar()}<h1>${T("title")}</h1><p class="note">${T("sub")}</p>` + (saved
+    ? `<div class="card"><b>${T("resumeT")}</b><p class="note">${esc(T("resumeN")(saved.pid, saved.rows.length))}</p><div class="status err" id="formErr" style="display:none"></div>
+       <div class="bar" id="loadBar" style="display:none"><div></div></div><button class="wide" id="resBtn">${T("resume")}</button><button class="secondary wide" id="rstBtn">${T("restart")}</button></div>`
+    : `<div class="card"><p>${T("allDone")}</p><div class="note">${T("yourId")}</div><div class="bigid">${esc(FORM.id)}</div><div class="note">${T("idNote")}</div></div>
+       <button class="secondary wide" id="newBtn">${T("newP")}</button>`);
+  bindLang(() => screenReturn(saved));
+  if (saved) {
+    $("resBtn").onclick = () => continueSession(saved);
+    twice($("rstBtn"), T("restartQ"), async () => { $("rstBtn").disabled = true; await RESENT; try { localStorage.removeItem(STORE + saved.sid); } catch (e) {} screenWelcome(); });
+  } else twice($("newBtn"), T("newQ"), () => { setLink(null); if (CFG.recordUrl && !QID) location.href = recordHref(); else { FORM.id = QID; screenWelcome(); } });
+}
+function recordHref() { const u = new URL(CFG.recordUrl, location.href); u.searchParams.set("lang", S.lang); for (const k of ["demo", "send"]) if (QS.get(k)) u.searchParams.set(k, QS.get(k)); return u.href; }
+async function continueSession(o) {
+  const btn = $("resBtn"), err = $("formErr"), bar = $("loadBar"); btn.disabled = true; $("rstBtn").disabled = true; err.style.display = "none";
+  await unlockAudio();
+  try { if (navigator.wakeLock) S.wake = await navigator.wakeLock.request("screen"); } catch (e) {}
+  bar.style.display = "block"; btn.textContent = T("loading");
+  try { await loadAll((d, n) => { bar.firstChild.style.width = (100 * d / n) + "%"; }); }
+  catch (e) { err.style.display = "block"; err.textContent = T("loadFail") + "\n(" + e.message + ")"; btn.disabled = false; $("rstBtn").disabled = false; btn.textContent = T("resume"); S.loadP = null; return; }
+  await RESENT;
+  try { o = JSON.parse(localStorage.getItem(STORE + o.sid)) || o; } catch (e) {}      // "sent" may have changed meanwhile
+  Object.assign(S, { sessionId: o.sid, participant: o.participant, settings: o.settings, results: o.rows, sent: o.sent, plan: o.plan, hpScore: o.hp, sessionStart: o.start,
+    aborted: false, finished: false, trialOverall: o.rows.length, taskPosition: 0 });
+  openExperiment();
+}
+function openExperiment() {
+  $("setup").style.display = "none"; $("exp").style.display = "flex"; $("abortBtn").textContent = T("abort");
+  window.scrollTo(0, 0);
+  runExperiment();
+}
+function screenStart() {
+  const saved = savedSession(), l = getLink();
+  if (saved || (l && l.listen === "done" && l.id === FORM.id)) screenReturn(saved); else screenWelcome();
+}
 function screenWelcome() {
   $("setup").innerHTML = `${langBar()}<h1>${T("title")}</h1><p class="note">${T("sub")}</p>
-    <div class="card">${T("intro")}
+    ${CFG.recordUrl && !FORM.id ? `<div class="status">${T("notRec")}<br><a href="${esc(recordHref())}">${T("goRec")}</a></div>` : ""}
+    <div class="card">${FORM.id ? `<p class="note">${T("myId")}：<b>${esc(FORM.id)}</b></p>` : ""}${T("intro")}
       ${CFG.consentUrl ? `<p><a href="${esc(CFG.consentUrl + (CFG.consentUrl.includes("?") ? "&" : "?") + "lang=" + S.lang)}" target="_blank" rel="noopener">${T("consentLink")}</a></p>` : ""}
       <label class="check"><input type="checkbox" id="consent" ${FORM.consent ? "checked" : ""}><span>${T("consent")}</span></label>
       <button class="wide" id="toForm" ${FORM.consent ? "" : "disabled"}>${T("next")}</button>
@@ -951,6 +1027,7 @@ function screenWelcome() {
   $("toForm").onclick = () => { unlockAudio(); loadAll(); screenForm(); window.scrollTo(0, 0); };
   if (S.recoveredN) { $("recoverMsg").style.display = "block"; $("recoverMsg").textContent = T("recovered")(S.recoveredN); }
 }
+const FIXED_ID = () => !!FORM.id && (FORM.id === QID || FORM.id === (getLink() || {}).id);
 function screenForm() {
   const L = TX[S.lang];
   const g = L.groups.map((lab, i) => [JA_GROUPS[i], lab]), lv = L.levels.map((lab, i) => [JA_LEVELS[i], lab]);
@@ -969,7 +1046,8 @@ function screenForm() {
       <label class="f">${L.hearing}</label><select id="f_hearing">${opts(L.hearings, FORM.hearing)}</select>
       <label class="f">${L.device} ${R}</label><select id="f_device">${opts(L.devices, FORM.device)}</select>
       <label class="f">${L.output} ${R}</label><select id="f_output"><option value="">${L.choose}</option>${opts(L.outputs, FORM.output)}</select>
-      <label class="f">${L.pid}</label><input type="text" id="f_id" autocomplete="off" autocapitalize="characters" placeholder="${L.pidPh}" value="${esc(FORM.id)}">
+      ${FIXED_ID() ? `<p class="note">${L.myId}：<b>${esc(FORM.id)}</b></p><input type="hidden" id="f_id" value="${esc(FORM.id)}">`
+        : `<label class="f">${L.pid}</label><input type="text" id="f_id" autocomplete="off" autocapitalize="characters" placeholder="${L.pidPh}" value="${esc(FORM.id)}">`}
       <div class="status err" id="formErr" style="display:none"></div>
       <div class="bar" id="loadBar" style="display:none"><div></div></div>
       <button class="wide" id="toExp">${L.start}</button>
@@ -1009,28 +1087,28 @@ async function startFromForm() {
   S.settings.order = cb.order; S.settings.keys = cb.keys; S.settings.cbGroup = cb.group;
   S.participant = { id, group: FORM.group, level: FORM.level, months: FORM.months, stay: FORM.stay, age: FORM.age, gender: FORM.gender,
     l1: FORM.l1, region: FORM.region, other: FORM.other, hearing: FORM.hearing, note: "", device: FORM.device, output: FORM.output };
-  S.results = []; S.sent = 0; S.aborted = false; S.finished = false; S.sessionStart = nowStamp(); TALKER_PLAN = null; S.trialOverall = 0; S.taskPosition = 0;
-  $("setup").style.display = "none"; $("exp").style.display = "flex"; $("abortBtn").textContent = T("abort");
-  window.scrollTo(0, 0);
-  runExperiment();
+  const l0 = getLink(); setLink({ ...(l0 && l0.id === id ? l0 : { id }), listen: "started" });
+  S.plan = {}; S.hpScore = ""; S.results = []; S.sent = 0; S.aborted = false; S.finished = false; S.sessionStart = nowStamp(); TALKER_PLAN = null; S.trialOverall = 0; S.taskPosition = 0;
+  openExperiment();
 }
 $("abortBtn").onclick = () => { if (!confirm(T("abortQ"))) return; S.aborted = true; keyHandler = null; finish(); };
 
 /* ---------- start-up: language, resend unsent data from an earlier visit ---------- */
 S.lang = QS.get("lang") === "th" || (!QS.get("lang") && /^th/i.test(navigator.language || "")) ? "th" : "ja";
 document.documentElement.lang = S.lang;
-(async function resend() {
-  if (!CFG.endpoint) return;
+const RESENT = (async function resend() {
+  if (!CFG.endpoint || (DEMO && !QS.get("send"))) return;
   const keys = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(STORE)) keys.push(k); } } catch (e) { return; }
   let n = 0;
   for (const k of keys) {
     try { const o = JSON.parse(localStorage.getItem(k) || "null"); if (!o || !o.rows) continue;
       if (o.sent < o.rows.length) { await post({ action: "append", session_id: o.sid, participant_id: o.pid, cols: COLS, rows: o.rows.slice(o.sent) }); n += o.rows.length - o.sent; }
-      localStorage.removeItem(k); } catch (e) {}
+      if (o.plan && !o.done) { o.sent = o.rows.length; if (localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify(o)); }   // unfinished: keep, can be continued
+      else localStorage.removeItem(k); } catch (e) {}
   }
   if (n) { S.recoveredN = n; const m = $("recoverMsg"); if (m) { m.style.display = "block"; m.textContent = T("recovered")(n); } }
 })();
-screenWelcome();
+screenStart();
 
 /* Stimulus list used only when stimuli.csv cannot be read in demo mode (?demo=1) = copy of 知覚実験プログラム/stimuli.csv */
 const EMBED_CSV = `item,talker,take,position,file,target_onset_ms,pair_id,place,aspiration,vowel,coda,tone,word,ipa,symbol,meaning,type,task,fallback_file

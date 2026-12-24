@@ -8,6 +8,7 @@ window.REC_CONFIG = {
   endpoint: "https://script.google.com/macros/s/AKfycbzuONLusX49Iw5wZs7NVmPMBxommRfMUNp0x5_yNZdm86qhSd42Y03ixz7lkP42546T/exec",
 
   consentUrl: "../info/",                    // 研究説明書（PDF）へのリンク ／ ลิงก์เอกสารชี้แจงการวิจัย
+  listenUrl: "../listen/",           // 録音のあとに進む聞き取り実験のページ（空なら案内しない）／ หน้าการฟังที่ไปต่อหลังอัดเสร็จ (รหัสเดียวกัน)
   contact: "",                       // 問い合わせ先 ／ ช่องทางติดต่อผู้วิจัย (ทุกคนที่มีลิงก์จะเห็น)
   withdrawDeadline: "2027-01-03",    // 同意撤回の期限（YYYY-MM-DD）／ วันสุดท้ายที่ถอนตัวได้ (ต้องตรงกับใบยินยอม)
 
