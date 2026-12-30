@@ -155,7 +155,7 @@ const TX = {
     pause: "中断", pauseMsg: "ここで中断できます。\n続きは、同じ機器の同じブラウザで、同じリンクを開いてください。",
     up: (a, b) => `送信済み ${a} / ${b}`, upWait: "通信を待っています（録音は続けられます）", noSend: "テスト：送信しません",
     finSend: "録音は終わりました。ありがとうございます。\n\n今、音声を送信しています。\n終わるまで、このページを閉じないでください。",
-    finBad: "送信が終わっていません。通信を確認して「もう一度送る」を押してください。\nうまくいかないときは「ファイルを保存」を押し、保存した ZIP を研究者に送ってください。",
+    finBad: "音声の送信に時間がかかっています。録音はこの機器に保存されています。\nこのページを開いたままお待ちください。自動でもう一度送ります（Wi-Fi などの通信も確認してください）。\nしばらく待っても終わらないときは「ファイルを保存」を押し、保存した ZIP を研究者に送ってください。",
     resend: "もう一度送る", zip: "ファイルを保存（ZIP）",
     done: "すべて送信できました。お疲れさまでした。\nご協力ありがとうございました。このページを閉じてかまいません。", doneTest: "テストは終わりです。音声は送信していません。",
     done1: "録音はすべて送信できました。ありがとうございました。", next2: "次は<b>②聞き取り</b>（約15〜20分）です。ヘッドホンかイヤホンを用意してください。", goListen: "②聞き取りへ進む",
@@ -218,7 +218,7 @@ const TX = {
     pause: "พัก", pauseMsg: "หยุดพักตรงนี้ได้\nถ้าจะทำต่อ ให้เปิดลิงก์เดิมในเครื่องและเบราว์เซอร์เดิม",
     up: (a, b) => `ส่งแล้ว ${a} / ${b}`, upWait: "กำลังรออินเทอร์เน็ต (อัดต่อได้)", noSend: "ทดสอบ: ไม่ส่งเสียง",
     finSend: "อัดเสร็จแล้ว ขอบคุณที่ให้ความร่วมมือ\n\nกำลังส่งไฟล์เสียง\nกรุณาอย่าปิดหน้านี้จนกว่าจะเสร็จ",
-    finBad: "ยังส่งไม่ครบ กรุณาตรวจอินเทอร์เน็ตแล้วกด “ส่งอีกครั้ง”\nถ้ายังไม่ได้ ให้กด “บันทึกไฟล์” แล้วส่งไฟล์ ZIP ให้ผู้วิจัย",
+    finBad: "การส่งไฟล์เสียงใช้เวลานานกว่าปกติ เสียงที่อัดเก็บอยู่ในเครื่องนี้แล้ว\nกรุณาเปิดหน้านี้ทิ้งไว้ ระบบจะส่งใหม่ให้เอง (ช่วยเช็กอินเทอร์เน็ตด้วย)\nถ้ารอสักพักแล้วยังไม่เสร็จ ให้กด “บันทึกไฟล์” แล้วส่งไฟล์ ZIP ให้ผู้วิจัย",
     resend: "ส่งอีกครั้ง", zip: "บันทึกไฟล์ (ZIP)",
     done: "ส่งครบทุกไฟล์แล้ว\nขอบคุณที่ให้ความร่วมมือ ปิดหน้านี้ได้เลย", doneTest: "จบการทดสอบ ไม่ได้ส่งไฟล์เสียง",
     done1: "ส่งเสียงครบทุกไฟล์แล้ว ขอบคุณที่ให้ความร่วมมือ", next2: "ต่อไปเป็น<b>ส่วน ② การฟัง</b> (ประมาณ 15–20 นาที) กรุณาเตรียมหูฟัง", goListen: "ไปส่วน ② การฟัง",
@@ -678,7 +678,11 @@ async function finish() {
     if (bad) { $("rs").onclick = send; $("zp").onclick = zipAll; } bar(); };
   const bar = () => { const n = Object.keys(P.takes).length; if ($("fb")) $("fb").style.width = 100 * (n - pending().length) / n + "%"; };
   S.onUp = bar;
+  let busy = false, again = 0;                      // 失敗しても、ページが開いていれば自動で送り直す
+  const retry = () => { if (!busy && !P.finished && !document.hidden) send(); };
+  addEventListener("online", retry); document.addEventListener("visibilitychange", retry);
   async function send() {
+    if (busy) return; busy = true; clearTimeout(again);
     fails = 0; S.giveUp = true; draw(false);
     try {
       while (pending().length) { pump(); await sleep(400); if (fails > 5) throw new Error(S.lastErr); }
@@ -688,7 +692,8 @@ async function finish() {
       await clearSession(P.session);
       if (CFG.listenUrl && (getLink() || {}).listen !== "done") { bigMsg(T("done1"), "", box(nextBox()) + idBox); bindNext(); }
       else bigMsg(T("done"), "", idBox);
-    } catch (e) { S.lastErr = String(e && e.message || e); draw(true); }
+    } catch (e) { S.lastErr = String(e && e.message || e); draw(true); again = setTimeout(retry, 20000); }
+    finally { busy = false; }
   }
   send();
 }
